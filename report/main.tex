@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[numbers]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\graphicspath{{figures/}}
+\hypersetup{pdftitle={Assignment 3: Vanilla GAN and Transformer Attention},pdfauthor={Fady Joseph}}
+\newcommand{\toprule}{\hline}
+\newcommand{\midrule}{\hline}
+\newcommand{\bottomrule}{\hline}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\newcommand{\lossD}{\mathcal{L}_D}
+\newcommand{\lossG}{\mathcal{L}_G}
+\newcommand{\todofig}[1]{#1}
+
+\title{CSE485/488 Deep Learning\\ Assignment 3: Vanilla GAN and Transformer Attention}
+\author{Fady Joseph\\23p0124}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report implements and evaluates a vanilla generative adversarial network (GAN) on MNIST and the scaled dot-product and multi-head attention mechanisms used by Transformers. The GAN preserves the original binary cross-entropy objective and dual-phase update: the discriminator is trained on real images and detached generated images, then the generator is trained with flipped labels. In addition to the required fully connected model, a DCGAN-style convolutional variant is evaluated under the same objective. Quantitative evaluation uses Fr\'echet distances in ResNet feature spaces, independently trained MNIST classifier agreement, class coverage, and improved precision/recall diversity metrics. The plain convolutional configuration reduced the ResNet-18 Fr\'echet proxy from 10.384 for the BatchNorm MLP reference to 0.557. The best observed single checkpoint, obtained by adding discriminator spectral normalization, generator exponential moving average, and cosine learning-rate decay, reached 0.503 in ResNet-18 space and 3220.368 in the separate ResNet-50 robustness space. Those two backbone scales are incomparable and are never compared numerically. Matched three-seed experiments support the plain convolutional configuration as the recommended retraining recipe and the EMA/spectral-normalized generator as the best single artifact. The custom attention implementation matches PyTorch references, returns exact zero weights at masked positions, and supports broadcast padding and causal masks.
+\end{abstract}
+
+\section{Introduction and objectives}
+
+The assignment has four technical parts. First, implement a generator that maps Gaussian latent noise to a $28\times28$ MNIST image and a discriminator that returns one real-versus-fake score. Second, train the pair with the original adversarial game using binary cross-entropy (BCE), one discriminator update followed by one generator update, detached fake samples in the discriminator phase, and separate optimizers. Third, implement scaled dot-product attention from tensor operations rather than by calling a built-in attention layer. Fourth, compose that operation into parallel multi-head attention with learnable projections and demonstrate padding and causal masks.
+
+MNIST pixels are converted to tensors and normalized to $[-1,1]$, matching the generator's final $\tanh$ activation. The discriminator emits a raw logit rather than a probability. This allows PyTorch's numerically stable \texttt{BCEWithLogitsLoss} to combine sigmoid and BCE internally \citep{goodfellow2014gan}. The submitted code is reproducible: Python, NumPy, PyTorch, CUDA, data shuffling, fixed sample noise, and checkpointed hyperparameters are controlled by an explicit seed and persisted configuration.
+
+The main experimental finding is that spatial structure matters more than additional fully connected tuning. A convolutional generator trained with the same BCE game produces substantially better samples than the fully connected generator. Stabilizers can improve a particular checkpoint, but the report distinguishes that observation from a multi-seed estimate of a configuration.
+
+\section{Vanilla GAN}
+
+\subsection{Minimax objective and optimal discriminator}
+
+Let $p_{\text{data}}$ be the distribution of real images, $p_z$ a simple latent distribution such as $\mathcal{N}(0,I)$, $G$ the generator, and $D$ the discriminator. The induced generated distribution is $p_g$. The GAN value function is \citep{goodfellow2014gan}
+\begin{equation}
+  V(D,G)=
+  \mathbb{E}_{\mathbf{x}\sim p_{\text{data}}}[\log D(\mathbf{x})]
+  +
+  \mathbb{E}_{\mathbf{z}\sim p_z}[\log(1-D(G(\mathbf{z})))] .
+  \label{eq:minimax}
+\end{equation}
+Training is the minimax problem
+\begin{equation}
+  \min_G \max_D V(D,G).
+  \label{eq:game}
+\end{equation}
+
+For fixed $G$, rewrite the second expectation over $\mathbf{x}\sim p_g$:
+\begin{equation}
+  V(D,G)=\int \left[
+    p_{\text{data}}(\mathbf{x})\log D(\mathbf{x})
+    +p_g(\mathbf{x})\log(1-D(\mathbf{x}))
+  \right]d\mathbf{x}.
+  \label{eq:value-integral}
+\end{equation}
+The integrand can be optimized independently at every $\mathbf{x}$ because $D$ is unconstrained in the idealized derivation. For fixed densities $a=p_{\text{data}}(\mathbf{x})$ and $b=p_g(\mathbf{x})$, consider
+\[
+  f(D)=a\log D+b\log(1-D).
+\]
+Its derivative is
+\[
+  f'(D)=\frac{a}{D}-\frac{b}{1-D}.
+\]
+Setting $f'(D)=0$ gives $a(1-D)=bD$, hence the optimal discriminator is
+\begin{equation}
+  D^*(\mathbf{x})=
+  \frac{p_{\text{data}}(\mathbf{x})}
+       {p_{\text{data}}(\mathbf{x})+p_g(\mathbf{x})}.
+  \label{eq:optimal-d}
+\end{equation}
+The second derivative,
+$f''(D)=-a/D^2-b/(1-D)^2$, is negative where the relevant densities are positive, so this stationary point is the pointwise maximum.
+
+Substituting $D^*$ into the value function gives
+\begin{align}
+C(G)
+&=\mathbb{E}_{\mathbf{x}\sim p_{\text{data}}}
+   \left[\log\frac{p_{\text{data}}(\mathbf{x})}
+                    {p_{\text{data}}(\mathbf{x})+p_g(\mathbf{x})}\right]
+  +\mathbb{E}_{\mathbf{x}\sim p_g}
+   \left[\log\frac{p_g(\mathbf{x})}
+                    {p_{\text{data}}(\mathbf{x})+p_g(\mathbf{x})}\right] \\
+&=-\log 4+2\,\mathrm{JSD}(p_{\text{data}}\|p_g),
+  \label{eq:jsd}
+\end{align}
+where $\mathrm{JSD}$ is the Jensen--Shannon divergence and $\log 4=2\log 2$. Therefore the ideal generator minimizes the Jensen--Shannon divergence between the real and generated distributions. The global minimum is $-\log4$, attained exactly when $p_g=p_{\text{data}}$ almost everywhere; at that point $D^*(\mathbf{x})=\tfrac12$ wherever the mixture density is positive. This is an equilibrium result for an idealized, sufficiently expressive game, not a guarantee for finite stochastic gradient training.
+
+\subsection{BCE training phases}
+
+The discriminator outputs a logit $\ell$ and $D(\mathbf{x})=\sigma(\ell)$. For target $y\in\{0,1\}$, BCE is
+\begin{equation}
+  \ell_{\mathrm{BCE}}(\ell,y)
+  =-\left[y\log\sigma(\ell)+(1-y)\log(1-\sigma(\ell))\right].
+  \label{eq:bce}
+\end{equation}
+The discriminator phase assigns target $1$ to real images and $0$ to generated images:
+\begin{equation}
+  \lossD
+  =-\mathbb{E}_{\mathbf{x}\sim p_{\text{data}}}[\log D(\mathbf{x})]
+   -\mathbb{E}_{\mathbf{z}\sim p_z}
+     [\log(1-D(\operatorname{detach}(G(\mathbf{z})))))])
+  \label{eq:loss-d}
+\end{equation}
+Only discriminator parameters are updated in this phase.
+
+The original minimax generator term is $\mathbb{E}[\log(1-D(G(\mathbf{z})))]$. Early in training, when the discriminator confidently rejects generated samples, $D(G(\mathbf{z}))\approx0$ and the gradient of this term with respect to the discriminator logit is approximately zero. The implementation therefore uses the standard non-saturating generator loss \citep{goodfellow2014gan,salimans2016improved}:
+\begin{equation}
+  \lossG
+  =-\mathbb{E}_{\mathbf{z}\sim p_z}[\log D(G(\mathbf{z}))].
+  \label{eq:loss-g}
+\end{equation}
+This is BCE with flipped labels: generated images are assigned target $1$. Near $D(G(\mathbf{z}))\approx0$, its logit gradient remains strong instead of vanishing.
+
+One training iteration is consequently:
+\begin{enumerate}
+  \item sample a real batch and a noise batch;
+  \item generate fake images and detach them;
+  \item update $D$ with BCE targets $1$ for real and $0$ for fake;
+  \item generate a fresh fake batch without detachment;
+  \item update $G$ with BCE target $1$ for fake images;
+  \item use separate Adam optimizers for the two updates.
+\end{enumerate}
+The submitted runs use Adam with $(\beta_1,\beta_2)=(0.5,0.999)$, batch size 128, and one generator step per discriminator step unless a sweep run explicitly changes that setting.
+
+\subsection{Architectures}
+
+Table~\ref{tab:architectures} summarizes the fully connected and convolutional implementations. Both preserve the same BCE objective; convolution changes the generator and discriminator inductive bias, not the adversarial loss.
+
+\begin{table}[htbp]
+\centering
+\caption{GAN architectures. Parameter counts are trainable parameters. The BatchNorm MLP discriminator has the same count as the non-BatchNorm discriminator because BatchNorm is placed only in the generator.}
+\label{tab:architectures}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+Model & Input to output & Widths / channels & Parameters & Final layer \\
+\midrule
+MLP generator & $[B,100]\to[B,1,28,28]$ & 256, 512, 1024 & 1{,}486{,}352 (1{,}489{,}936 with BN) & Linear + Tanh \\
+MLP discriminator & $[B,1,28,28]\to[B,1]$ & 1024, 512, 256 & 1{,}460{,}225 & Linear logit \\
+Conv generator & $[B,100]\to[B,1,28,28]$ & 256, 128, 64 channels & 1{,}911{,}681 & Conv $3\times3$ + Tanh \\
+Conv discriminator & $[B,1,28,28]\to[B,1]$ & 64, 128, 256 channels & 659{,}905 & Linear logit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The MLP generator applies LeakyReLU layers with negative slope 0.2 and optional BatchNorm1d. The MLP discriminator flattens the image, applies LeakyReLU and dropout, and returns one logit. Linear weights use the DCGAN-style $\mathcal{N}(0,0.02)$ initialization.
+
+The convolutional generator reshapes noise to $[B,100,1,1]$, projects it with a $7\times7$ transposed convolution to $[B,256,7,7]$, upsamples to $[B,128,14,14]$ and $[B,64,28,28]$, and finishes with a $3\times3$ convolution and $\tanh$. BatchNorm2d and ReLU follow hidden layers. The convolutional discriminator \citep{radford2016dcgan} uses three stride-2 convolutions, LeakyReLU, BatchNorm in the later blocks, and dropout, reducing $28\times28$ inputs to a $3\times3$ feature map before one logit. Spectral normalization, when enabled, divides each discriminator weight matrix or convolution kernel by its estimated spectral norm \citep{miyato2018spectral}; it constrains the discriminator's Lipschitz constant without changing the BCE objective.
+
+\subsection{Evaluation protocol}
+
+Visual inspection is insufficient for comparing GAN runs \citep{lucic2018gan}. The evaluation therefore combines three metric families. First, real and generated images are resized to $224\times224$, repeated to three channels, normalized with ImageNet statistics, and encoded by a pretrained ResNet with the classification head removed. ResNet-18 gives 512-dimensional features and ResNet-50 gives 2048-dimensional features. For feature means $\mu_r,\mu_g$ and covariances $\Sigma_r,\Sigma_g$, the Fr\'echet distance is \citep{dowson1982frechet,heusel2017fid}
+\begin{equation}
+  d_F^2=\|\mu_r-\mu_g\|_2^2
+  +\operatorname{Tr}\left(
+    \Sigma_r+\Sigma_g
+    -2(\Sigma_r^{1/2}\Sigma_g\Sigma_r^{1/2})^{1/2}
+  \right).
+  \label{eq:frechet}
+\end{equation}
+This is an FID-style proxy, not a numerically comparable published FID: the classic metric uses Inception features \citep{heusel2017fid}, whereas Inception weights were unavailable offline. Most importantly, distances from different backbones are incomparable. We therefore rank ResNet-18 runs only against ResNet-18 runs and ResNet-50 runs only against ResNet-50 runs; we never compare the numerical scales across backbones.
+
+Second, two independently seeded MNIST classifiers trained on real data score generated images. Their top-1 agreement and mean confidence measure whether a sample reads as one clear digit. Third, diversity is measured by mean pairwise pixel distance and improved precision/recall in feature space \citep{sajjadi2018precision,kynkaeaenniemi2019improved}. Precision is the fraction of generated samples lying on the real manifold; recall is the fraction of real samples covered by the generated manifold. All primary ResNet-18 runs in the final architecture comparison use 10{,}000 generated samples. The earliest exploratory MLP sweep and BatchNorm reference use 5{,}000 samples; the report labels that distinction because finite-sample Fr\'echet estimates depend on sample count.
+
+\section{Scaled Dot-Product Attention}
+
+For queries $Q$, keys $K$, and values $V$, scaled dot-product attention is \citep{vaswani2017attention}
+\begin{equation}
+  \operatorname{Attention}(Q,K,V)
+  =\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.
+  \label{eq:attention}
+\end{equation}
+If $Q$ has shape $[\ldots,T_q,d_k]$, $K$ has shape $[\ldots,T_k,d_k]$, and $V$ has shape $[\ldots,T_k,d_v]$, then $QK^\top$ has shape $[\ldots,T_q,T_k]$, the weights have the same shape, and the output has shape $[\ldots,T_q,d_v]$. The implementation supports arbitrary leading batch/head dimensions and returns both output and weights.
+
+\subsection{Why scale by the square root of the head dimension?}
+
+Suppose the entries of a query vector $\mathbf{q}$ and key vector $\mathbf{k}$ are independent, zero-mean, unit-variance random variables. Their dot product is
+\[
+  s=\sum_{i=1}^{d_k} q_i k_i.
+\]
+Each product has mean zero and variance one under the independence assumption, so
+\[
+  \mathbb{E}[s]=0,
+  \qquad
+  \operatorname{Var}(s)=d_k,
+  \qquad
+  \operatorname{Std}(s)=\sqrt{d_k}.
+\]
+Without scaling, high-dimensional logits have large magnitude. Softmax then saturates toward a one-hot distribution and its Jacobian becomes small, weakening gradients through the attention weights. Dividing scores by $\sqrt{d_k}$ restores unit variance under the idealized assumptions and keeps softmax in a trainable regime. Learned queries and keys need not remain independent or unit-variance, but the scaling remains a sound default normalization \citep{vaswani2017attention}.
+
+For sequence lengths $T_q,T_k$ and head dimensions $d_k,d_v$, computing $QK^\top$ costs $O(T_qT_kd_k)$, applying weights to $V$ costs $O(T_qT_kd_v)$, and storing the full weight matrix costs $O(T_qT_k)$ per batch/head. For self-attention with $T_q=T_k=T$ and $d_k=d_v=d$, the attention core is $O(T^2d)$ time.
+
+\subsection{Masking in scaled dot-product attention}
+
+The implementation uses boolean masks with \texttt{True} meaning ``allowed.'' Scores at forbidden positions are replaced by $-\infty$ before softmax:
+\[
+  \tilde{s}_{ij}=
+  \begin{cases}
+    s_{ij}, & M_{ij}=\text{True},\\
+    -\infty, & M_{ij}=\text{False}.
+  \end{cases}
+\]
+After softmax, $\exp(-\infty)=0$, so masked weights are exactly zero and the remaining weights renormalize to sum to one in each row. A row that forbids every key would produce an undefined softmax, so the implementation rejects fully masked rows.
+
+\section{Multi-Head Attention}
+
+Multi-head attention learns separate projections for queries, keys, values, and output mixing \citep{vaswani2017attention}:
+\begin{align}
+Q &= XW_Q, & K &= YW_K, & V &= YW_V,\\
+\operatorname{head}_h &= \operatorname{Attention}(Q_h,K_h,V_h),\\
+\operatorname{MultiHead}(X,Y)
+&=[\operatorname{head}_1;\ldots;\operatorname{head}_H]W_O.
+\label{eq:mha}
+\end{align}
+For input sequence length $T$ and model dimension $d_{\text{model}}$, projections produce $[B,T,d_{\text{model}}]$ tensors. They are reshaped and transposed to $[B,H,T,d_k]$, where $d_k=d_{\text{model}}/H$. One batched attention call evaluates all heads in parallel; there is no Python loop over heads. Head outputs are transposed back, concatenated to $[B,T,d_{\text{model}}]$, and projected by $W_O$. The per-head weights have shape $[B,H,T_q,T_k]$.
+
+With biases enabled, the four projections contain $4d_{\text{model}}(d_{\text{model}}+1)$ parameters. Their linear cost is $O(Td_{\text{model}}^2)$ per projection, while the batched attention core is $O(T^2d_{\text{model}})$ for self-attention. The implementation enforces $d_{\text{model}}\bmod H=0$.
+
+\subsection{Padding and causal masks}
+
+A padding mask marks valid tokens in variable-length batches. Expanded to $[B,1,1,T_k]$, it broadcasts over query positions and heads: every query row assigns zero weight to padded keys in its own sequence. A causal mask is lower triangular and permits position $i$ to attend only to positions $j\le i$. Expanded as $[1,1,T,T]$, it broadcasts over batch and heads. Combining masks by logical AND gives the intersection of allowed positions.
+
+Figure~\ref{fig:attention-masks} uses a seeded toy sequence with $d_{\text{model}}=16$ and two heads; the panel labels are positional placeholders, not learned word semantics. In the padding panel, only the first four keys are valid, so the last two columns are zero and each row renormalizes over four keys. In the causal panel, the strictly upper triangle is zero; the first query can attend only to itself and therefore has weight one on the diagonal. Causal masking is used in autoregressive decoders and factorized sequence models so a position cannot use future tokens during training or generation \citep{vaswani2017attention}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{attention_masks.png}
+\caption{Head-0 attention weights for a seeded six-position toy sequence. The unmasked panel is dense. A length-4 padding mask zeroes the final two key columns. A causal mask zeroes the strictly upper triangle, preventing access to future positions.}
+\label{fig:attention-masks}
+\end{figure}
+
+\section{Experimental results}
+
+\subsection{Selected configurations}
+
+Table~\ref{tab:selected-configs} records the four configurations emphasized in the analysis. The first is the BatchNorm MLP reference. The second is the statistically recommended plain convolutional recipe: BatchNorm generator, $\text{lr}_D=10^{-4}$, and discriminator dropout 0.1 for 50 epochs. The third is the best measured fully connected recipe, using 100 epochs, $\text{lr}_D=5\times10^{-5}$, EMA decay 0.999, and cosine decay beginning at 30\% of training. The fourth adds spectral normalization to the convolutional discriminator, lowers $\text{lr}_D$ to $5\times10^{-5}$, and also uses EMA and cosine decay. The last row produced the best observed single checkpoint, but it has only one completed training run; it is therefore not presented as a multi-seed winner.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected training configurations. All use MNIST normalized to $[-1,1]$, latent dimension 100, batch size 128, Adam $(0.5,0.999)$, $\text{lr}_G=2\times10^{-4}$, and zero label smoothing unless stated otherwise.}
+\label{tab:selected-configs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{6.9cm}>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\toprule
+Configuration & Architecture & Key settings & Epochs \\
+\midrule
+MLP BatchNorm reference & MLP & BN, dropout 0.3, $\text{lr}_D=2\times10^{-4}$ & 50 \\
+Recommended Conv & Conv & BN, dropout 0.1, $\text{lr}_D=10^{-4}$ & 50 \\
+Best MLP recipe & MLP & BN, dropout 0.1, $\text{lr}_D=5\times10^{-5}$, EMA, cosine & 100 \\
+Best single Conv checkpoint & Conv & BN, dropout 0.1, spectral norm, $\text{lr}_D=5\times10^{-5}$, EMA, cosine & 50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Visual results and training dynamics}
+
+Figure~\ref{fig:sample-comparison} uses the same fixed-noise sample-grid format for the MLP BatchNorm reference and the plain Conv DCGAN configuration. The MLP samples are recognizable but fragmented, with broken strokes and spurious marks. The convolutional samples have more coherent closed loops, stroke continuity, and digit diversity. The right panel shows 64 samples from the convolutional generator; remaining artifacts include merged strokes and occasional ambiguous glyphs.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\includegraphics[width=\textwidth]{gan_baseline_vs_conv.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\includegraphics[width=\textwidth]{gan_samples.png}
+\end{minipage}
+\caption{Left: MLP BatchNorm reference above and plain Conv DCGAN below, with ResNet-18 Fr\'echet values. Right: 64 samples from the plain Conv DCGAN. The convolutional samples are sharper and more coherent than the fully connected reference.}
+\label{fig:sample-comparison}
+\end{figure}
+
+Figure~\ref{fig:loss-curves} shows the plain convolutional run. The discriminator loss decreases from about 0.50 to 0.39, while the non-saturating generator loss increases toward 1.89. Correspondingly, average $D(\text{real})$ rises to about 0.76 and $D(\text{fake})$ falls to about 0.23. In this run, discriminator confidence is not the selection criterion: the discriminator becomes better at separating the current generated distribution even as the generated distribution moves closer to real MNIST in feature space. Loss balance alone would incorrectly reject the better generator. Fixed-noise progression in Figure~\ref{fig:progression} shows gray initial outputs at epoch 0, recognizable digit structure by epoch 5, and gradual sharpening through epoch 50.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{gan_loss_curves.png}
+\caption{Adversarial BCE losses and discriminator confidence for the plain Conv DCGAN run. The generator loss can rise while sample quality improves because the discriminator is simultaneously becoming more confident.}
+\label{fig:loss-curves}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{gan_progression.png}
+\caption{Fixed-noise progression for the convolutional generator. Epoch 0 is near the middle of the $\tanh$ range; digit structure emerges by epoch 5 and continues to sharpen.}
+\label{fig:progression}
+\end{figure}
+
+Figure~\ref{fig:interpolation} linearly interpolates between two latent vectors. Adjacent samples change gradually rather than jumping between unrelated images, indicating a locally smooth generator mapping. Some intermediate glyphs are ambiguous, so the figure supports smoothness qualitatively but does not prove that latent directions encode disentangled semantic factors.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{gan_latent_interpolation.png}
+\caption{Latent interpolation between two noise vectors. Consecutive images morph gradually, consistent with a locally continuous generator mapping.}
+\label{fig:interpolation}
+\end{figure}
+
+\subsection{Quantitative comparison}
+
+Table~\ref{tab:selected-results} summarizes the principal ResNet-18 measurements. The BatchNorm MLP reference used 5{,}000 samples; the later selected architecture and combination runs used 10{,}000. The plain Conv configuration reduces the Fr\'echet proxy from 10.384 to 0.557, a 94.6\% reduction in the reported value. Adding EMA and cosine decay to the MLP reduces it to 2.408 (2.402 for the EMA copy), but remains well above the convolutional result. The best observed checkpoint reaches 0.503, only 0.054 below the plain Conv seed-42 run. Its EMA and raw generators are nearly tied in ResNet-18 space (0.503191 versus 0.503421).
+
+\begin{table}[htbp]
+\centering
+\caption{Selected ResNet-18 results. Lower Fr\'echet distance is better. ``Agree'' is agreement between two independently seeded MNIST classifiers. Precision and recall use the improved feature-manifold definition. Early exploratory MLP runs used 5{,}000 samples; selected later runs used 10{,}000.}
+\label{tab:selected-results}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Run & $N$ & Fr\'echet $\downarrow$ & Agree & Precision & Recall \\
+\midrule
+MLP BatchNorm reference & 5{,}000 & 10.384 & 0.937 & 0.532 & 0.354 \\
+MLP, $\text{lr}_D=5\times10^{-5}$ & 5{,}000 & 6.603 & 0.922 & 0.639 & 0.438 \\
+MLP combo & 10{,}000 & 3.003 & 0.954 & 0.747 & 0.590 \\
+MLP + EMA/cosine (raw) & 10{,}000 & 2.408 & 0.949 & 0.766 & 0.682 \\
+MLP + EMA/cosine (EMA copy) & 10{,}000 & 2.402 & 0.948 & 0.766 & 0.684 \\
+Plain Conv DCGAN & 10{,}000 & 0.557 & 0.935 & 0.780 & 0.839 \\
+Best Conv checkpoint (EMA copy) & 10{,}000 & \textbf{0.503} & 0.934 & 0.784 & 0.811 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:frechet-chart} visualizes the same progression. The dominant gain comes from the convolutional architecture; EMA/cosine gives the best MLP result and a small additional gain for the selected convolutional checkpoint. Classifier agreement is slightly higher for the optimized MLP than for the Conv models, but agreement mainly measures legibility. Distributional measures favor Conv: its recall is 0.839 versus 0.682 for the raw best MLP, despite similar precision. All selected runs cover all ten classes, and mean pairwise pixel distances remain near 20, so the evaluation detects no obvious coarse mode collapse in the final generators.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{gan_frechet_comparison.png}
+\caption{Selected ResNet-18 Fr\'echet proxy values. The early MLP reference and single-variable run used 5{,}000 samples; the later selected runs used 10{,}000. Lower is better.}
+\label{fig:frechet-chart}
+\end{figure}
+
+\subsection{Multi-seed evidence and ResNet-50 robustness}
+
+A single GAN run can be misleading because the game is seed-sensitive \citep{lucic2018gan}. Table~\ref{tab:multiseed} therefore reports matched three-seed means and sample standard deviations. In ResNet-18 space, the plain Conv configuration averages $0.545\pm0.021$ over three seeds, while the best MLP EMA/cosine configuration averages $2.324\pm0.243$. The recommended retraining configuration is consequently the plain Conv recipe: it has the strongest matched multi-seed evidence.
+
+ResNet-50 is reported separately as a robustness space. The best single checkpoint also has the lowest ResNet-50 value among the nine evaluated runs, 3220.368. The plain Conv and best MLP three-seed ResNet-50 means are $7534.739\pm3411.631$ and $17232.812\pm2207.502$, respectively, so the architecture conclusion remains unchanged. Seed ordering changes within ResNet-50, and its scale is far larger because the feature dimension and geometry differ. These distances are incomparable across backbones and must only be ranked within the same extractor.
+
+\begin{table}[htbp]
+\centering
+\caption{Matched three-seed Fr\'echet means. Values are mean $\pm$ sample standard deviation. ResNet-18 and ResNet-50 rows use separate scales and must not be compared across backbones.}
+\label{tab:multiseed}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Feature space & Plain Conv & Best MLP EMA/cosine \\
+\midrule
+ResNet-18 & $0.545\pm0.021$ & $2.324\pm0.243$ \\
+ResNet-50 & $7534.739\pm3411.631$ & $17232.812\pm2207.502$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full ResNet-18 sweep contains 28 ranked evaluations and the ResNet-50 robustness sweep contains nine; Appendix~\ref{app:full-tables} lists them. Cosmetic differences between the best raw and EMA generators are tiny, while seed variance is material. This supports two distinct conclusions: use the EMA spectral-normalized checkpoint when the artifact itself is submitted, but use the plain Conv configuration as the recommended reproducible training recipe.
+
+\section{Conceptual Questions}
+
+\subsection{Why is \texttt{.detach()} needed in the discriminator step?}
+
+During the discriminator update, generated images are treated as fixed negative examples. Detaching G($\mathbf{z}$) cuts the computational graph so the BCE loss for fake images updates only the discriminator. Without detachment, gradients would flow into the generator during the D phase. A separate G optimizer would not step at that moment, but generator gradients could accumulate and then contaminate the following G update unless explicitly cleared. Detachment makes the alternating optimization unambiguous and matches the mathematical phase decomposition.
+
+\subsection{Why train G with flipped labels instead of the saturating loss?}
+
+The original generator objective is to minimize $\log(1-D(G(\mathbf{z})))$. Early in training, $D(G(\mathbf{z}))$ is near zero because the discriminator easily rejects current samples. The derivative of $\log(1-\sigma(\ell))$ with respect to the logit is $-\sigma(\ell)$, which approaches zero. The non-saturating loss $-\log D(G(\mathbf{z}))$ instead assigns fake images the real target $1$. Its logit gradient is $\sigma(\ell)-1$, which approaches $-1$ when $\sigma(\ell)\approx0$. Thus flipped-label BCE provides a strong learning signal precisely when the original saturating loss is weakest. It is not identical to the original minimax generator term at every point, but it is the standard practical optimization used here \citep{goodfellow2014gan,salimans2016improved}.
+
+\subsection{What is mode collapse and how would you detect it?}
+
+Mode collapse occurs when the generator maps many latent vectors to a small subset of the data modes---for example, producing only a few nearly identical digits while ignoring other classes or stroke styles. Visual grids may show repeated samples, but inspection alone is unreliable. Detection uses complementary signals: predicted-class histograms and covered classes, mean pairwise pixel distance, latent interpolation/traversal, and precision/recall. Collapsed samples can have high precision (they look real) but low recall (they cover little of the real manifold). In the final selected runs, all ten classes are covered and recall is substantially higher for Conv than for exploratory MLP runs, indicating no gross class-level collapse. Pairwise distance and recall also guard against within-class repetition that class coverage alone would miss.
+
+\subsection{Why scale by the square root of the head dimension?}
+
+As derived in Section~3, a dot product of $d_k$ independent unit-variance products has variance $d_k$. Dividing by $\sqrt{d_k}$ restores unit variance. This prevents softmax saturation and preserves useful gradients, especially as head dimension grows.
+
+\subsection{Why use multiple heads instead of one large head?}
+
+One large head forms a single convex combination of value vectors for each query. Multiple smaller heads learn different projections and can simultaneously represent different relations---for example, local stroke adjacency and longer-range position or shape context. The heads are concatenated and mixed by $W_O$, so the model retains comparable width while gaining several specialized attention patterns. In implementation, reshaping to $[B,H,T,d_k]$ evaluates all heads as one batched operation, so the benefit does not require a Python loop over heads.
+
+\subsection{How does a causal mask change the attention matrix, and where is it used?}
+
+A causal mask allows query position $i$ to attend only to key positions $j\le i$. After $-\infty$ masking and softmax, every strictly upper-triangular weight $A_{ij}$ with $j>i$ is exactly zero, and each row renormalizes over its permitted prefix. Figure~\ref{fig:attention-masks} shows the resulting lower-triangular support. Causal masks are used in autoregressive Transformer decoders and masked sequence models to prevent future information from leaking into a prediction.
+
+\section{Implementation and verification}
+
+The custom scaled dot-product function was verified against \texttt{F.scaled\_dot\_product\_attention} on arbitrary leading dimensions. The multi-head module was verified against PyTorch's reference multi-head attention implementation after copying equivalent Q, K, V, and output projection weights, in both masked and unmasked settings. Tests check output shapes, row sums, exact zero masked weights, fully masked-row rejection, mask broadcasting, and parameter/shape invariants. The final suite passes 117 tests.
+
+The demo notebook loads MNIST, inspects both GAN architectures, trains a quick three-epoch subset run from scratch, plots losses and sample progression, optionally displays the fully trained checkpoint when present, demonstrates latent interpolation, and verifies both attention implementations with mask heatmaps. The quick notebook run is a reproducibility demonstration; the quantitative report tables come from the full training sweep.
+
+\section{Limitations}
+
+The Fr\'echet values are consistent offline proxies, not published FID values. ResNet features were trained for ImageNet classification and the grayscale MNIST images are upscaled to $224\times224$, creating a domain mismatch. The Gaussian feature assumption also compresses each distribution into a mean and covariance. Early exploratory runs used 5{,}000 samples while later selected runs used 10{,}000, so small differences involving the earliest rows should be interpreted cautiously.
+
+The best spectral-normalized EMA checkpoint is a single completed run. Its ResNet-18 advantage over the plain Conv seed-42 run is small, and no matched three-seed estimate exists for that combined-stabilizer configuration. The report therefore calls it the best observed artifact, not the statistically established best recipe. Likewise, discriminator confidence need not approach 0.5 for useful samples in finite training; distributional metrics and sample inspection are more reliable selectors here.
+
+\section{Conclusion}
+
+The project implements the required vanilla GAN with BCE, detached fake samples in the discriminator phase, flipped-label generator training, and separate optimizers. The convolutional variant preserves that objective while adding spatial inductive bias and reducing the ResNet-18 Fr\'echet proxy from 10.384 to 0.557 for the reference comparison. The best single checkpoint reaches 0.503 in ResNet-18 space and 3220.368 in separate ResNet-50 space. Matched three-seed results---$0.545\pm0.021$ for plain Conv versus $2.324\pm0.243$ for the best MLP recipe in ResNet-18 space---support plain Conv as the recommended configuration.
+
+The attention implementation evaluates scaled dot-product attention from tensor operations, supports arbitrary leading dimensions and boolean masks, and composes parallel heads through learned projections. Padding masks remove padded keys; causal masks enforce lower-triangular support. Numerical agreement with PyTorch references, exact masked zeros, and heatmap demonstrations verify the implementation.
+
+\appendix
+\section{Full evaluation tables}
+\label{app:full-tables}
+
+Tables~\ref{tab:full-resnet18} and~\ref{tab:full-resnet50} list the corrected sweep measurements used to select the configurations above. Run names preserve the experiment identifiers from the training sweep. The ResNet-18 table contains 28 rows; the ResNet-50 robustness table contains nine. Values from the two tables use different feature geometries and are not comparable.
+
+\refstepcounter{table}
+\begin{center}
+\scriptsize
+\textbf{Table \thetable:} All ResNet-18 evaluations, ordered by Fr\'echet distance (lower is better). $N$ is the number of generated samples. ``Agree'' is classifier agreement.\par\smallskip
+\label{tab:full-resnet18}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Run & Arch. & $N$ & Fr\'echet & Agree & Prec. & Recall \\
+\midrule
+conv\_spectral\_norm\_ema\_ema & C & 10{,}000 & 0.503 & 0.935 & 0.784 & 0.811 \\
+conv\_spectral\_norm\_ema & C & 10{,}000 & 0.503 & 0.935 & 0.782 & 0.813 \\
+conv\_architecture\_seed2 & C & 10{,}000 & 0.523 & 0.935 & 0.785 & 0.803 \\
+conv\_architecture\_seed1 & C & 10{,}000 & 0.549 & 0.942 & 0.763 & 0.834 \\
+conv\_architecture & C & 10{,}000 & 0.557 & 0.935 & 0.780 & 0.839 \\
+conv\_architecture\_seed3 & C & 10{,}000 & 0.564 & 0.935 & 0.765 & 0.832 \\
+conv\_architecture\_ep040 & C & 10{,}000 & 0.612 & 0.933 & 0.774 & 0.831 \\
+conv\_architecture\_ep020 & C & 10{,}000 & 0.856 & 0.920 & 0.761 & 0.804 \\
+conv\_architecture\_ep030 & C & 10{,}000 & 0.885 & 0.931 & 0.761 & 0.808 \\
+conv\_architecture\_ep010 & C & 10{,}000 & 1.352 & 0.904 & 0.705 & 0.773 \\
+best\_mlp\_ema\_cosine\_seed3 & M & 10{,}000 & 2.181 & 0.950 & 0.766 & 0.651 \\
+best\_mlp\_ema\_cosine\_seed1 & M & 10{,}000 & 2.186 & 0.951 & 0.767 & 0.674 \\
+best\_mlp\_ema\_cosine\_ema & M & 10{,}000 & 2.402 & 0.948 & 0.766 & 0.684 \\
+best\_mlp\_ema\_cosine & M & 10{,}000 & 2.408 & 0.949 & 0.766 & 0.682 \\
+best\_mlp\_ema\_cosine\_seed2 & M & 10{,}000 & 2.605 & 0.951 & 0.768 & 0.651 \\
+best\_mlp\_combo & M & 10{,}000 & 3.003 & 0.954 & 0.747 & 0.590 \\
+best\_mlp\_combo\_ep075 & M & 10{,}000 & 3.624 & 0.942 & 0.734 & 0.582 \\
+best\_mlp\_combo\_ep050 & M & 10{,}000 & 4.738 & 0.933 & 0.701 & 0.508 \\
+C\_lr\_d\_5e5 & M & 5{,}000 & 6.603 & 0.922 & 0.639 & 0.438 \\
+E\_epochs\_100 & M & 5{,}000 & 6.884 & 0.947 & 0.613 & 0.447 \\
+F\_dropout\_0.1 & M & 5{,}000 & 7.056 & 0.942 & 0.571 & 0.428 \\
+B\_lr\_d\_1e4 & M & 5{,}000 & 7.892 & 0.928 & 0.584 & 0.400 \\
+best\_mlp\_combo\_ep025 & M & 10{,}000 & 8.502 & 0.913 & 0.584 & 0.318 \\
+G\_latent\_128 & M & 5{,}000 & 9.517 & 0.928 & 0.524 & 0.358 \\
+A\_label\_smoothing & M & 5{,}000 & 9.869 & 0.932 & 0.510 & 0.349 \\
+H\_freeze\_bn\_d\_step & M & 5{,}000 & 9.919 & 0.936 & 0.530 & 0.356 \\
+baseline\_batchnorm & M & 5{,}000 & 10.384 & 0.937 & 0.532 & 0.354 \\
+D\_generator\_steps\_2 & M & 5{,}000 & 15.298 & 0.942 & 0.423 & 0.242 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\refstepcounter{table}
+\begin{center}
+\scriptsize
+\textbf{Table \thetable:} All ResNet-50 robustness evaluations, ordered within ResNet-50 space (lower is better). All rows use 10{,}000 samples. Do not compare these values with Table~\ref{tab:full-resnet18}.\par\smallskip
+\label{tab:full-resnet50}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Run & Arch. & Fr\'echet & Agree & Prec. & Recall \\
+\midrule
+conv\_spectral\_norm\_ema\_ema & C & 3220.368 & 0.935 & 0.855 & 0.888 \\
+conv\_architecture & C & 5193.858 & 0.935 & 0.831 & 0.895 \\
+conv\_architecture\_seed3 & C & 5535.731 & 0.935 & 0.863 & 0.897 \\
+conv\_architecture\_seed2 & C & 5594.481 & 0.935 & 0.840 & 0.897 \\
+conv\_architecture\_seed1 & C & 11474.005 & 0.942 & 0.834 & 0.897 \\
+best\_mlp\_ema\_cosine & M & 11519.059 & 0.948 & 0.867 & 0.868 \\
+best\_mlp\_ema\_cosine\_seed2 & M & 14760.422 & 0.951 & 0.857 & 0.868 \\
+best\_mlp\_ema\_cosine\_seed3 & M & 17931.856 & 0.950 & 0.863 & 0.872 \\
+best\_mlp\_ema\_cosine\_seed1 & M & 19006.157 & 0.951 & 0.860 & 0.878 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

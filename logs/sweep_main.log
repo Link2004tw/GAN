@@ -1,0 +1,567 @@
+
+======================================================================
+TRAIN baseline_batchnorm
+======================================================================
+Training on cuda | architecture mlp | G parameters 1,489,936 | D parameters 1,460,225
+Epoch 001/050 | D loss 0.6548 | G loss 0.8460 | D(real) 0.582 | D(fake) 0.445 | 8.9s
+Epoch 002/050 | D loss 0.6248 | G loss 0.9986 | D(real) 0.584 | D(fake) 0.396 | 8.8s
+Epoch 003/050 | D loss 0.5997 | G loss 1.0769 | D(real) 0.600 | D(fake) 0.373 | 9.0s
+Epoch 004/050 | D loss 0.5895 | G loss 1.0810 | D(real) 0.607 | D(fake) 0.370 | 8.9s
+Epoch 005/050 | D loss 0.5999 | G loss 1.0271 | D(real) 0.599 | D(fake) 0.386 | 9.1s
+Epoch 006/050 | D loss 0.6063 | G loss 1.0027 | D(real) 0.591 | D(fake) 0.394 | 9.4s
+Epoch 007/050 | D loss 0.6160 | G loss 0.9726 | D(real) 0.585 | D(fake) 0.404 | 9.6s
+Epoch 008/050 | D loss 0.6216 | G loss 0.9516 | D(real) 0.580 | D(fake) 0.410 | 9.0s
+Epoch 009/050 | D loss 0.6273 | G loss 0.9396 | D(real) 0.575 | D(fake) 0.414 | 8.9s
+Epoch 010/050 | D loss 0.6316 | G loss 0.9298 | D(real) 0.570 | D(fake) 0.418 | 8.9s
+Epoch 011/050 | D loss 0.6332 | G loss 0.9250 | D(real) 0.568 | D(fake) 0.420 | 9.0s
+Epoch 012/050 | D loss 0.6374 | G loss 0.9075 | D(real) 0.564 | D(fake) 0.425 | 9.0s
+Epoch 013/050 | D loss 0.6399 | G loss 0.9029 | D(real) 0.563 | D(fake) 0.427 | 8.9s
+Epoch 014/050 | D loss 0.6417 | G loss 0.8929 | D(real) 0.562 | D(fake) 0.430 | 9.3s
+Epoch 015/050 | D loss 0.6454 | G loss 0.8799 | D(real) 0.558 | D(fake) 0.434 | 17.8s
+Epoch 016/050 | D loss 0.6479 | G loss 0.8733 | D(real) 0.555 | D(fake) 0.436 | 18.4s
+Epoch 017/050 | D loss 0.6484 | G loss 0.8724 | D(real) 0.556 | D(fake) 0.437 | 18.6s
+Epoch 018/050 | D loss 0.6507 | G loss 0.8631 | D(real) 0.553 | D(fake) 0.439 | 18.4s
+Epoch 019/050 | D loss 0.6515 | G loss 0.8615 | D(real) 0.552 | D(fake) 0.440 | 18.5s
+Epoch 020/050 | D loss 0.6497 | G loss 0.8684 | D(real) 0.552 | D(fake) 0.438 | 18.7s
+Epoch 021/050 | D loss 0.6514 | G loss 0.8606 | D(real) 0.552 | D(fake) 0.441 | 18.8s
+Epoch 022/050 | D loss 0.6516 | G loss 0.8585 | D(real) 0.551 | D(fake) 0.441 | 29.0s
+Epoch 023/050 | D loss 0.6533 | G loss 0.8528 | D(real) 0.550 | D(fake) 0.443 | 10.8s
+Epoch 024/050 | D loss 0.6532 | G loss 0.8528 | D(real) 0.549 | D(fake) 0.443 | 9.4s
+Epoch 025/050 | D loss 0.6549 | G loss 0.8496 | D(real) 0.549 | D(fake) 0.444 | 9.3s
+Epoch 026/050 | D loss 0.6548 | G loss 0.8462 | D(real) 0.548 | D(fake) 0.445 | 9.8s
+Epoch 027/050 | D loss 0.6557 | G loss 0.8434 | D(real) 0.547 | D(fake) 0.447 | 9.4s
+Epoch 028/050 | D loss 0.6581 | G loss 0.8329 | D(real) 0.546 | D(fake) 0.450 | 9.4s
+Epoch 029/050 | D loss 0.6573 | G loss 0.8394 | D(real) 0.546 | D(fake) 0.448 | 9.4s
+Epoch 030/050 | D loss 0.6566 | G loss 0.8375 | D(real) 0.547 | D(fake) 0.449 | 9.3s
+Epoch 031/050 | D loss 0.6582 | G loss 0.8336 | D(real) 0.544 | D(fake) 0.450 | 9.6s
+Epoch 032/050 | D loss 0.6593 | G loss 0.8333 | D(real) 0.544 | D(fake) 0.450 | 9.9s
+Epoch 033/050 | D loss 0.6588 | G loss 0.8296 | D(real) 0.544 | D(fake) 0.452 | 9.7s
+Epoch 034/050 | D loss 0.6585 | G loss 0.8297 | D(real) 0.545 | D(fake) 0.452 | 9.6s
+Epoch 035/050 | D loss 0.6594 | G loss 0.8311 | D(real) 0.543 | D(fake) 0.451 | 9.4s
+Epoch 036/050 | D loss 0.6590 | G loss 0.8305 | D(real) 0.544 | D(fake) 0.451 | 16.5s
+Epoch 037/050 | D loss 0.6599 | G loss 0.8272 | D(real) 0.543 | D(fake) 0.452 | 18.9s
+Epoch 038/050 | D loss 0.6600 | G loss 0.8245 | D(real) 0.542 | D(fake) 0.454 | 19.1s
+Epoch 039/050 | D loss 0.6603 | G loss 0.8252 | D(real) 0.542 | D(fake) 0.453 | 19.7s
+Epoch 040/050 | D loss 0.6624 | G loss 0.8192 | D(real) 0.542 | D(fake) 0.455 | 19.6s
+Epoch 041/050 | D loss 0.6617 | G loss 0.8183 | D(real) 0.541 | D(fake) 0.456 | 19.9s
+Epoch 042/050 | D loss 0.6621 | G loss 0.8208 | D(real) 0.540 | D(fake) 0.455 | 19.4s
+Epoch 043/050 | D loss 0.6613 | G loss 0.8213 | D(real) 0.541 | D(fake) 0.455 | 25.8s
+Epoch 044/050 | D loss 0.6607 | G loss 0.8216 | D(real) 0.542 | D(fake) 0.455 | 17.4s
+Epoch 045/050 | D loss 0.6612 | G loss 0.8195 | D(real) 0.542 | D(fake) 0.456 | 9.8s
+Epoch 046/050 | D loss 0.6605 | G loss 0.8221 | D(real) 0.542 | D(fake) 0.454 | 10.1s
+Epoch 047/050 | D loss 0.6612 | G loss 0.8224 | D(real) 0.541 | D(fake) 0.454 | 9.8s
+Epoch 048/050 | D loss 0.6616 | G loss 0.8188 | D(real) 0.541 | D(fake) 0.456 | 9.8s
+Epoch 049/050 | D loss 0.6625 | G loss 0.8173 | D(real) 0.541 | D(fake) 0.456 | 9.9s
+Epoch 050/050 | D loss 0.6623 | G loss 0.8182 | D(real) 0.541 | D(fake) 0.456 | 10.1s
+Training complete | D loss 0.6623 | G loss 0.8182 | D(real) 0.541 | D(fake) 0.456
+
+EVALUATE baseline_batchnorm
+baseline_batchnorm: Frechet=12.052 | agreement=0.937 | confidence=0.934 | classes=10/10 | pairwise=20.04
+Wrote /home/link/coding/deep/assignment-3-GAN/outputs/evaluation/baseline_batchnorm/metrics.json
+
+======================================================================
+TRAIN A_label_smoothing
+======================================================================
+Training on cuda | architecture mlp | G parameters 1,489,936 | D parameters 1,460,225
+Epoch 001/050 | D loss 0.6640 | G loss 0.9242 | D(real) 0.535 | D(fake) 0.410 | 10.0s
+Epoch 002/050 | D loss 0.6304 | G loss 1.0951 | D(real) 0.533 | D(fake) 0.357 | 9.6s
+Epoch 003/050 | D loss 0.6113 | G loss 1.2010 | D(real) 0.544 | D(fake) 0.333 | 9.7s
+Epoch 004/050 | D loss 0.6096 | G loss 1.1838 | D(real) 0.545 | D(fake) 0.338 | 9.9s
+Epoch 005/050 | D loss 0.6220 | G loss 1.1207 | D(real) 0.532 | D(fake) 0.354 | 9.7s
+Epoch 006/050 | D loss 0.6305 | G loss 1.0681 | D(real) 0.522 | D(fake) 0.368 | 9.8s
+Epoch 007/050 | D loss 0.6297 | G loss 1.0731 | D(real) 0.522 | D(fake) 0.367 | 9.7s
+Epoch 008/050 | D loss 0.6311 | G loss 1.0668 | D(real) 0.522 | D(fake) 0.368 | 9.4s
+Epoch 009/050 | D loss 0.6333 | G loss 1.0606 | D(real) 0.519 | D(fake) 0.370 | 9.4s
+Epoch 010/050 | D loss 0.6350 | G loss 1.0515 | D(real) 0.517 | D(fake) 0.373 | 9.5s
+Epoch 011/050 | D loss 0.6369 | G loss 1.0478 | D(real) 0.515 | D(fake) 0.374 | 9.5s
+Epoch 012/050 | D loss 0.6395 | G loss 1.0379 | D(real) 0.514 | D(fake) 0.376 | 9.7s
+Epoch 013/050 | D loss 0.6423 | G loss 1.0243 | D(real) 0.510 | D(fake) 0.380 | 9.7s
+Epoch 014/050 | D loss 0.6449 | G loss 1.0118 | D(real) 0.508 | D(fake) 0.384 | 9.6s
+Epoch 015/050 | D loss 0.6457 | G loss 1.0035 | D(real) 0.508 | D(fake) 0.386 | 9.7s
+Epoch 016/050 | D loss 0.6480 | G loss 0.9966 | D(real) 0.504 | D(fake) 0.388 | 9.6s
+Epoch 017/050 | D loss 0.6494 | G loss 0.9894 | D(real) 0.503 | D(fake) 0.390 | 9.5s
+Epoch 018/050 | D loss 0.6511 | G loss 0.9811 | D(real) 0.501 | D(fake) 0.392 | 9.8s
+Epoch 019/050 | D loss 0.6527 | G loss 0.9741 | D(real) 0.500 | D(fake) 0.394 | 9.8s
+Epoch 020/050 | D loss 0.6544 | G loss 0.9674 | D(real) 0.499 | D(fake) 0.396 | 9.5s
+Epoch 021/050 | D loss 0.6549 | G loss 0.9672 | D(real) 0.497 | D(fake) 0.396 | 9.5s
+Epoch 022/050 | D loss 0.6531 | G loss 0.9699 | D(real) 0.499 | D(fake) 0.395 | 9.6s
+Epoch 023/050 | D loss 0.6547 | G loss 0.9632 | D(real) 0.498 | D(fake) 0.397 | 9.5s
+Epoch 024/050 | D loss 0.6561 | G loss 0.9540 | D(real) 0.495 | D(fake) 0.400 | 9.6s
+Epoch 025/050 | D loss 0.6561 | G loss 0.9565 | D(real) 0.496 | D(fake) 0.400 | 9.6s
+Epoch 026/050 | D loss 0.6559 | G loss 0.9531 | D(real) 0.495 | D(fake) 0.401 | 9.7s
+Epoch 027/050 | D loss 0.6567 | G loss 0.9580 | D(real) 0.495 | D(fake) 0.399 | 9.7s
+Epoch 028/050 | D loss 0.6577 | G loss 0.9532 | D(real) 0.494 | D(fake) 0.401 | 9.6s
+Epoch 029/050 | D loss 0.6585 | G loss 0.9449 | D(real) 0.493 | D(fake) 0.403 | 10.0s
+Epoch 030/050 | D loss 0.6577 | G loss 0.9541 | D(real) 0.494 | D(fake) 0.400 | 9.7s
+Epoch 031/050 | D loss 0.6579 | G loss 0.9460 | D(real) 0.494 | D(fake) 0.403 | 9.6s
+Epoch 032/050 | D loss 0.6576 | G loss 0.9475 | D(real) 0.494 | D(fake) 0.403 | 9.7s
+Epoch 033/050 | D loss 0.6576 | G loss 0.9494 | D(real) 0.494 | D(fake) 0.402 | 9.5s
+Epoch 034/050 | D loss 0.6590 | G loss 0.9426 | D(real) 0.493 | D(fake) 0.404 | 9.7s
+Epoch 035/050 | D loss 0.6583 | G loss 0.9457 | D(real) 0.494 | D(fake) 0.404 | 9.9s
+Epoch 036/050 | D loss 0.6594 | G loss 0.9428 | D(real) 0.491 | D(fake) 0.404 | 9.5s
+Epoch 037/050 | D loss 0.6594 | G loss 0.9443 | D(real) 0.491 | D(fake) 0.404 | 9.5s
+Epoch 038/050 | D loss 0.6601 | G loss 0.9362 | D(real) 0.491 | D(fake) 0.406 | 9.6s
+Epoch 039/050 | D loss 0.6587 | G loss 0.9448 | D(real) 0.492 | D(fake) 0.404 | 9.6s
+Epoch 040/050 | D loss 0.6597 | G loss 0.9372 | D(real) 0.491 | D(fake) 0.406 | 9.5s
+Epoch 041/050 | D loss 0.6601 | G loss 0.9378 | D(real) 0.490 | D(fake) 0.406 | 9.6s
+Epoch 042/050 | D loss 0.6611 | G loss 0.9316 | D(real) 0.489 | D(fake) 0.408 | 9.5s
+Epoch 043/050 | D loss 0.6615 | G loss 0.9295 | D(real) 0.489 | D(fake) 0.409 | 9.6s
+Epoch 044/050 | D loss 0.6611 | G loss 0.9337 | D(real) 0.490 | D(fake) 0.407 | 9.9s
+Epoch 045/050 | D loss 0.6608 | G loss 0.9304 | D(real) 0.490 | D(fake) 0.408 | 9.5s
+Epoch 046/050 | D loss 0.6618 | G loss 0.9271 | D(real) 0.489 | D(fake) 0.409 | 9.6s
+Epoch 047/050 | D loss 0.6619 | G loss 0.9259 | D(real) 0.489 | D(fake) 0.410 | 9.7s
+Epoch 048/050 | D loss 0.6623 | G loss 0.9266 | D(real) 0.488 | D(fake) 0.409 | 9.8s
+Epoch 049/050 | D loss 0.6620 | G loss 0.9270 | D(real) 0.489 | D(fake) 0.409 | 9.5s
+Epoch 050/050 | D loss 0.6614 | G loss 0.9294 | D(real) 0.489 | D(fake) 0.409 | 9.8s
+Training complete | D loss 0.6614 | G loss 0.9294 | D(real) 0.489 | D(fake) 0.409
+
+EVALUATE A_label_smoothing
+A_label_smoothing: Frechet=11.486 | agreement=0.932 | confidence=0.932 | classes=10/10 | pairwise=20.46
+Wrote /home/link/coding/deep/assignment-3-GAN/outputs/evaluation/A_label_smoothing/metrics.json
+
+======================================================================
+TRAIN B_lr_d_1e4
+======================================================================
+Training on cuda | architecture mlp | G parameters 1,489,936 | D parameters 1,460,225
+Epoch 001/050 | D loss 0.6721 | G loss 0.7281 | D(real) 0.562 | D(fake) 0.487 | 9.8s
+Epoch 002/050 | D loss 0.6472 | G loss 0.9201 | D(real) 0.558 | D(fake) 0.412 | 9.6s
+Epoch 003/050 | D loss 0.6236 | G loss 1.0099 | D(real) 0.573 | D(fake) 0.385 | 9.6s
+Epoch 004/050 | D loss 0.6112 | G loss 1.0187 | D(real) 0.586 | D(fake) 0.385 | 9.6s
+Epoch 005/050 | D loss 0.6118 | G loss 1.0016 | D(real) 0.583 | D(fake) 0.392 | 9.8s
+Epoch 006/050 | D loss 0.6240 | G loss 0.9331 | D(real) 0.573 | D(fake) 0.414 | 9.7s
+Epoch 007/050 | D loss 0.6290 | G loss 0.9167 | D(real) 0.571 | D(fake) 0.420 | 9.5s
+Epoch 008/050 | D loss 0.6326 | G loss 0.9127 | D(real) 0.567 | D(fake) 0.422 | 9.6s
+Epoch 009/050 | D loss 0.6357 | G loss 0.9017 | D(real) 0.562 | D(fake) 0.425 | 9.6s
+Epoch 010/050 | D loss 0.6382 | G loss 0.8941 | D(real) 0.560 | D(fake) 0.428 | 9.6s
+Epoch 011/050 | D loss 0.6427 | G loss 0.8804 | D(real) 0.557 | D(fake) 0.432 | 9.9s
+Epoch 012/050 | D loss 0.6462 | G loss 0.8666 | D(real) 0.553 | D(fake) 0.437 | 9.7s
+Epoch 013/050 | D loss 0.6504 | G loss 0.8546 | D(real) 0.550 | D(fake) 0.442 | 9.7s
+Epoch 014/050 | D loss 0.6513 | G loss 0.8516 | D(real) 0.548 | D(fake) 0.442 | 9.5s
+Epoch 015/050 | D loss 0.6548 | G loss 0.8421 | D(real) 0.545 | D(fake) 0.445 | 9.6s
+Epoch 016/050 | D loss 0.6557 | G loss 0.8418 | D(real) 0.544 | D(fake) 0.445 | 9.5s
+Epoch 017/050 | D loss 0.6563 | G loss 0.8365 | D(real) 0.544 | D(fake) 0.448 | 9.4s
+Epoch 018/050 | D loss 0.6580 | G loss 0.8335 | D(real) 0.542 | D(fake) 0.448 | 9.6s
+Epoch 019/050 | D loss 0.6607 | G loss 0.8237 | D(real) 0.540 | D(fake) 0.452 | 9.5s
+Epoch 020/050 | D loss 0.6613 | G loss 0.8202 | D(real) 0.539 | D(fake) 0.453 | 9.6s
+Epoch 021/050 | D loss 0.6621 | G loss 0.8133 | D(real) 0.537 | D(fake) 0.455 | 9.6s
+Epoch 022/050 | D loss 0.6644 | G loss 0.8064 | D(real) 0.535 | D(fake) 0.458 | 9.5s
+Epoch 023/050 | D loss 0.6636 | G loss 0.8095 | D(real) 0.536 | D(fake) 0.457 | 9.3s
+Epoch 024/050 | D loss 0.6641 | G loss 0.8094 | D(real) 0.536 | D(fake) 0.457 | 9.9s
+Epoch 025/050 | D loss 0.6656 | G loss 0.8060 | D(real) 0.534 | D(fake) 0.458 | 9.4s
+Epoch 026/050 | D loss 0.6654 | G loss 0.8061 | D(real) 0.535 | D(fake) 0.458 | 9.6s
+Epoch 027/050 | D loss 0.6664 | G loss 0.8001 | D(real) 0.533 | D(fake) 0.460 | 9.5s
+Epoch 028/050 | D loss 0.6665 | G loss 0.8016 | D(real) 0.535 | D(fake) 0.460 | 9.6s
+Epoch 029/050 | D loss 0.6661 | G loss 0.8004 | D(real) 0.534 | D(fake) 0.460 | 9.8s
+Epoch 030/050 | D loss 0.6651 | G loss 0.8059 | D(real) 0.534 | D(fake) 0.458 | 9.6s
+Epoch 031/050 | D loss 0.6662 | G loss 0.8034 | D(real) 0.533 | D(fake) 0.459 | 9.8s
+Epoch 032/050 | D loss 0.6663 | G loss 0.7983 | D(real) 0.534 | D(fake) 0.461 | 9.6s
+Epoch 033/050 | D loss 0.6663 | G loss 0.8010 | D(real) 0.533 | D(fake) 0.460 | 10.0s
+Epoch 034/050 | D loss 0.6669 | G loss 0.7967 | D(real) 0.533 | D(fake) 0.462 | 9.9s
+Epoch 035/050 | D loss 0.6667 | G loss 0.7963 | D(real) 0.533 | D(fake) 0.462 | 9.7s
+Epoch 036/050 | D loss 0.6672 | G loss 0.7966 | D(real) 0.533 | D(fake) 0.462 | 9.6s
+Epoch 037/050 | D loss 0.6667 | G loss 0.7966 | D(real) 0.534 | D(fake) 0.462 | 9.7s
+Epoch 038/050 | D loss 0.6670 | G loss 0.7951 | D(real) 0.533 | D(fake) 0.463 | 9.6s
+Epoch 039/050 | D loss 0.6670 | G loss 0.7965 | D(real) 0.534 | D(fake) 0.462 | 9.5s
+Epoch 040/050 | D loss 0.6683 | G loss 0.7923 | D(real) 0.532 | D(fake) 0.464 | 9.7s
+Epoch 041/050 | D loss 0.6681 | G loss 0.7928 | D(real) 0.532 | D(fake) 0.463 | 9.6s
+Epoch 042/050 | D loss 0.6678 | G loss 0.7911 | D(real) 0.532 | D(fake) 0.464 | 10.0s
+Epoch 043/050 | D loss 0.6679 | G loss 0.7931 | D(real) 0.531 | D(fake) 0.463 | 9.8s
+Epoch 044/050 | D loss 0.6674 | G loss 0.7938 | D(real) 0.533 | D(fake) 0.463 | 9.6s
+Epoch 045/050 | D loss 0.6678 | G loss 0.7932 | D(real) 0.533 | D(fake) 0.464 | 9.6s
+Epoch 046/050 | D loss 0.6684 | G loss 0.7897 | D(real) 0.532 | D(fake) 0.465 | 9.6s
+Epoch 047/050 | D loss 0.6675 | G loss 0.7925 | D(real) 0.532 | D(fake) 0.464 | 9.6s
+Epoch 048/050 | D loss 0.6670 | G loss 0.7912 | D(real) 0.533 | D(fake) 0.464 | 9.6s
+Epoch 049/050 | D loss 0.6674 | G loss 0.7946 | D(real) 0.533 | D(fake) 0.463 | 9.9s
+Epoch 050/050 | D loss 0.6687 | G loss 0.7886 | D(real) 0.532 | D(fake) 0.465 | 9.6s
+Training complete | D loss 0.6687 | G loss 0.7886 | D(real) 0.532 | D(fake) 0.465
+
+EVALUATE B_lr_d_1e4
+B_lr_d_1e4: Frechet=9.491 | agreement=0.928 | confidence=0.930 | classes=10/10 | pairwise=19.94
+Wrote /home/link/coding/deep/assignment-3-GAN/outputs/evaluation/B_lr_d_1e4/metrics.json
+
+======================================================================
+TRAIN C_lr_d_5e5
+======================================================================
+Training on cuda | architecture mlp | G parameters 1,489,936 | D parameters 1,460,225
+Epoch 001/050 | D loss 0.6870 | G loss 0.6515 | D(real) 0.541 | D(fake) 0.522 | 10.0s
+Epoch 002/050 | D loss 0.6818 | G loss 0.7030 | D(real) 0.530 | D(fake) 0.496 | 9.8s
+Epoch 003/050 | D loss 0.6749 | G loss 0.7570 | D(real) 0.532 | D(fake) 0.472 | 9.5s
+Epoch 004/050 | D loss 0.6627 | G loss 0.8148 | D(real) 0.536 | D(fake) 0.449 | 9.8s
+Epoch 005/050 | D loss 0.6451 | G loss 0.8815 | D(real) 0.549 | D(fake) 0.426 | 9.9s
+Epoch 006/050 | D loss 0.6450 | G loss 0.8761 | D(real) 0.551 | D(fake) 0.430 | 9.8s
+Epoch 007/050 | D loss 0.6496 | G loss 0.8453 | D(real) 0.544 | D(fake) 0.442 | 9.9s
+Epoch 008/050 | D loss 0.6579 | G loss 0.8226 | D(real) 0.539 | D(fake) 0.451 | 9.7s
+Epoch 009/050 | D loss 0.6630 | G loss 0.7998 | D(real) 0.533 | D(fake) 0.460 | 9.6s
+Epoch 010/050 | D loss 0.6635 | G loss 0.8020 | D(real) 0.533 | D(fake) 0.459 | 9.8s
+Epoch 011/050 | D loss 0.6618 | G loss 0.8068 | D(real) 0.535 | D(fake) 0.457 | 9.8s
+Epoch 012/050 | D loss 0.6630 | G loss 0.8028 | D(real) 0.533 | D(fake) 0.458 | 9.7s
+Epoch 013/050 | D loss 0.6647 | G loss 0.8011 | D(real) 0.532 | D(fake) 0.459 | 9.9s
+Epoch 014/050 | D loss 0.6649 | G loss 0.7978 | D(real) 0.532 | D(fake) 0.460 | 9.6s
+Epoch 015/050 | D loss 0.6687 | G loss 0.7883 | D(real) 0.529 | D(fake) 0.464 | 9.8s
+Epoch 016/050 | D loss 0.6705 | G loss 0.7846 | D(real) 0.527 | D(fake) 0.465 | 9.7s
+Epoch 017/050 | D loss 0.6744 | G loss 0.7734 | D(real) 0.524 | D(fake) 0.469 | 9.8s
+Epoch 018/050 | D loss 0.6745 | G loss 0.7646 | D(real) 0.523 | D(fake) 0.473 | 9.8s
+Epoch 019/050 | D loss 0.6747 | G loss 0.7657 | D(real) 0.523 | D(fake) 0.472 | 9.6s
+Epoch 020/050 | D loss 0.6760 | G loss 0.7658 | D(real) 0.520 | D(fake) 0.472 | 9.7s
+Epoch 021/050 | D loss 0.6771 | G loss 0.7602 | D(real) 0.520 | D(fake) 0.474 | 9.9s
+Epoch 022/050 | D loss 0.6772 | G loss 0.7559 | D(real) 0.520 | D(fake) 0.476 | 9.8s
+Epoch 023/050 | D loss 0.6765 | G loss 0.7607 | D(real) 0.520 | D(fake) 0.474 | 9.6s
+Epoch 024/050 | D loss 0.6762 | G loss 0.7614 | D(real) 0.520 | D(fake) 0.474 | 9.8s
+Epoch 025/050 | D loss 0.6768 | G loss 0.7599 | D(real) 0.520 | D(fake) 0.474 | 9.7s
+Epoch 026/050 | D loss 0.6769 | G loss 0.7596 | D(real) 0.520 | D(fake) 0.474 | 9.6s
+Epoch 027/050 | D loss 0.6776 | G loss 0.7564 | D(real) 0.519 | D(fake) 0.476 | 9.5s
+Epoch 028/050 | D loss 0.6770 | G loss 0.7570 | D(real) 0.520 | D(fake) 0.475 | 9.7s
+Epoch 029/050 | D loss 0.6771 | G loss 0.7562 | D(real) 0.519 | D(fake) 0.476 | 9.6s
+Epoch 030/050 | D loss 0.6782 | G loss 0.7554 | D(real) 0.519 | D(fake) 0.476 | 10.2s
+Epoch 031/050 | D loss 0.6781 | G loss 0.7559 | D(real) 0.519 | D(fake) 0.476 | 9.9s
+Epoch 032/050 | D loss 0.6786 | G loss 0.7542 | D(real) 0.518 | D(fake) 0.476 | 9.9s
+Epoch 033/050 | D loss 0.6774 | G loss 0.7561 | D(real) 0.519 | D(fake) 0.476 | 9.7s
+Epoch 034/050 | D loss 0.6767 | G loss 0.7566 | D(real) 0.520 | D(fake) 0.476 | 9.9s
+Epoch 035/050 | D loss 0.6765 | G loss 0.7590 | D(real) 0.522 | D(fake) 0.475 | 9.8s
+Epoch 036/050 | D loss 0.6774 | G loss 0.7545 | D(real) 0.520 | D(fake) 0.477 | 9.8s
+Epoch 037/050 | D loss 0.6772 | G loss 0.7568 | D(real) 0.520 | D(fake) 0.476 | 9.6s
+Epoch 038/050 | D loss 0.6767 | G loss 0.7559 | D(real) 0.521 | D(fake) 0.476 | 9.7s
+Epoch 039/050 | D loss 0.6767 | G loss 0.7565 | D(real) 0.520 | D(fake) 0.476 | 9.7s
+Epoch 040/050 | D loss 0.6758 | G loss 0.7602 | D(real) 0.521 | D(fake) 0.474 | 9.7s
+Epoch 041/050 | D loss 0.6756 | G loss 0.7601 | D(real) 0.522 | D(fake) 0.475 | 9.8s
+Epoch 042/050 | D loss 0.6762 | G loss 0.7596 | D(real) 0.521 | D(fake) 0.475 | 9.6s
+Epoch 043/050 | D loss 0.6753 | G loss 0.7606 | D(real) 0.522 | D(fake) 0.475 | 9.6s
+Epoch 044/050 | D loss 0.6754 | G loss 0.7612 | D(real) 0.522 | D(fake) 0.474 | 9.7s
+Epoch 045/050 | D loss 0.6756 | G loss 0.7597 | D(real) 0.522 | D(fake) 0.475 | 9.7s
+Epoch 046/050 | D loss 0.6751 | G loss 0.7598 | D(real) 0.523 | D(fake) 0.475 | 9.7s
+Epoch 047/050 | D loss 0.6760 | G loss 0.7612 | D(real) 0.522 | D(fake) 0.474 | 9.6s
+Epoch 048/050 | D loss 0.6761 | G loss 0.7595 | D(real) 0.522 | D(fake) 0.475 | 9.5s
+Epoch 049/050 | D loss 0.6759 | G loss 0.7623 | D(real) 0.522 | D(fake) 0.474 | 9.7s
+Epoch 050/050 | D loss 0.6753 | G loss 0.7617 | D(real) 0.522 | D(fake) 0.474 | 9.5s
+Training complete | D loss 0.6753 | G loss 0.7617 | D(real) 0.522 | D(fake) 0.474
+
+EVALUATE C_lr_d_5e5
+C_lr_d_5e5: Frechet=8.194 | agreement=0.922 | confidence=0.929 | classes=10/10 | pairwise=20.02
+Wrote /home/link/coding/deep/assignment-3-GAN/outputs/evaluation/C_lr_d_5e5/metrics.json
+
+======================================================================
+TRAIN D_generator_steps_2
+======================================================================
+Training on cuda | architecture mlp | G parameters 1,489,936 | D parameters 1,460,225
+Epoch 001/050 | D loss 0.6908 | G loss 0.6728 | D(real) 0.530 | D(fake) 0.511 | 11.0s
+Epoch 002/050 | D loss 0.6858 | G loss 0.7144 | D(real) 0.520 | D(fake) 0.492 | 10.9s
+Epoch 003/050 | D loss 0.6849 | G loss 0.7257 | D(real) 0.513 | D(fake) 0.486 | 11.0s
+Epoch 004/050 | D loss 0.6802 | G loss 0.7384 | D(real) 0.518 | D(fake) 0.482 | 10.9s
+Epoch 005/050 | D loss 0.6784 | G loss 0.7451 | D(real) 0.520 | D(fake) 0.479 | 10.9s
+Epoch 006/050 | D loss 0.6753 | G loss 0.7466 | D(real) 0.524 | D(fake) 0.479 | 10.8s
+Epoch 007/050 | D loss 0.6775 | G loss 0.7446 | D(real) 0.522 | D(fake) 0.480 | 10.9s
+Epoch 008/050 | D loss 0.6818 | G loss 0.7332 | D(real) 0.516 | D(fake) 0.484 | 11.0s
+Epoch 009/050 | D loss 0.6860 | G loss 0.7204 | D(real) 0.511 | D(fake) 0.489 | 10.7s
+Epoch 010/050 | D loss 0.6876 | G loss 0.7147 | D(real) 0.510 | D(fake) 0.492 | 11.2s
+Epoch 011/050 | D loss 0.6881 | G loss 0.7123 | D(real) 0.509 | D(fake) 0.493 | 10.8s
+Epoch 012/050 | D loss 0.6888 | G loss 0.7113 | D(real) 0.508 | D(fake) 0.493 | 10.9s
+Epoch 013/050 | D loss 0.6887 | G loss 0.7135 | D(real) 0.507 | D(fake) 0.492 | 11.1s
+Epoch 014/050 | D loss 0.6887 | G loss 0.7088 | D(real) 0.508 | D(fake) 0.494 | 10.9s
+Epoch 015/050 | D loss 0.6894 | G loss 0.7103 | D(real) 0.507 | D(fake) 0.493 | 11.1s
+Epoch 016/050 | D loss 0.6891 | G loss 0.7092 | D(real) 0.508 | D(fake) 0.494 | 10.8s
+Epoch 017/050 | D loss 0.6893 | G loss 0.7090 | D(real) 0.507 | D(fake) 0.494 | 10.9s
+Epoch 018/050 | D loss 0.6893 | G loss 0.7081 | D(real) 0.507 | D(fake) 0.494 | 10.9s
+Epoch 019/050 | D loss 0.6891 | G loss 0.7083 | D(real) 0.508 | D(fake) 0.494 | 10.9s
+Epoch 020/050 | D loss 0.6890 | G loss 0.7080 | D(real) 0.508 | D(fake) 0.494 | 10.8s
+Epoch 021/050 | D loss 0.6890 | G loss 0.7096 | D(real) 0.508 | D(fake) 0.494 | 11.0s
+Epoch 022/050 | D loss 0.6889 | G loss 0.7083 | D(real) 0.508 | D(fake) 0.494 | 10.9s
+Epoch 023/050 | D loss 0.6891 | G loss 0.7096 | D(real) 0.507 | D(fake) 0.494 | 10.9s
+Epoch 024/050 | D loss 0.6893 | G loss 0.7086 | D(real) 0.507 | D(fake) 0.494 | 11.0s
+Epoch 025/050 | D loss 0.6890 | G loss 0.7085 | D(real) 0.507 | D(fake) 0.494 | 10.8s
+Epoch 026/050 | D loss 0.6891 | G loss 0.7085 | D(real) 0.508 | D(fake) 0.494 | 10.8s
+Epoch 027/050 | D loss 0.6893 | G loss 0.7078 | D(real) 0.507 | D(fake) 0.495 | 10.9s
+Epoch 028/050 | D loss 0.6890 | G loss 0.7082 | D(real) 0.508 | D(fake) 0.494 | 11.0s
+Epoch 029/050 | D loss 0.6891 | G loss 0.7077 | D(real) 0.508 | D(fake) 0.495 | 10.9s
+Epoch 030/050 | D loss 0.6888 | G loss 0.7084 | D(real) 0.508 | D(fake) 0.494 | 11.1s
+Epoch 031/050 | D loss 0.6893 | G loss 0.7091 | D(real) 0.508 | D(fake) 0.494 | 10.9s
+Epoch 032/050 | D loss 0.6887 | G loss 0.7077 | D(real) 0.508 | D(fake) 0.495 | 10.6s
+Epoch 033/050 | D loss 0.6889 | G loss 0.7088 | D(real) 0.508 | D(fake) 0.494 | 10.8s
+Epoch 034/050 | D loss 0.6888 | G loss 0.7079 | D(real) 0.508 | D(fake) 0.495 | 10.9s
+Epoch 035/050 | D loss 0.6884 | G loss 0.7093 | D(real) 0.509 | D(fake) 0.494 | 11.0s
+Epoch 036/050 | D loss 0.6888 | G loss 0.7094 | D(real) 0.508 | D(fake) 0.494 | 10.8s
+Epoch 037/050 | D loss 0.6879 | G loss 0.7094 | D(real) 0.509 | D(fake) 0.494 | 10.9s
+Epoch 038/050 | D loss 0.6887 | G loss 0.7096 | D(real) 0.509 | D(fake) 0.494 | 10.8s
+Epoch 039/050 | D loss 0.6884 | G loss 0.7105 | D(real) 0.509 | D(fake) 0.494 | 10.8s
+Epoch 040/050 | D loss 0.6885 | G loss 0.7091 | D(real) 0.508 | D(fake) 0.494 | 11.1s
+Epoch 041/050 | D loss 0.6884 | G loss 0.7092 | D(real) 0.509 | D(fake) 0.494 | 10.7s
+Epoch 042/050 | D loss 0.6881 | G loss 0.7104 | D(real) 0.509 | D(fake) 0.494 | 10.7s
+Epoch 043/050 | D loss 0.6884 | G loss 0.7102 | D(real) 0.509 | D(fake) 0.494 | 11.2s
+Epoch 044/050 | D loss 0.6881 | G loss 0.7083 | D(real) 0.509 | D(fake) 0.495 | 11.0s
+Epoch 045/050 | D loss 0.6882 | G loss 0.7099 | D(real) 0.509 | D(fake) 0.494 | 10.7s
+Epoch 046/050 | D loss 0.6880 | G loss 0.7096 | D(real) 0.509 | D(fake) 0.494 | 10.7s
+Epoch 047/050 | D loss 0.6879 | G loss 0.7117 | D(real) 0.509 | D(fake) 0.493 | 10.8s
+Epoch 048/050 | D loss 0.6886 | G loss 0.7093 | D(real) 0.509 | D(fake) 0.494 | 10.6s
+Epoch 049/050 | D loss 0.6885 | G loss 0.7102 | D(real) 0.509 | D(fake) 0.494 | 10.7s
+Epoch 050/050 | D loss 0.6880 | G loss 0.7121 | D(real) 0.509 | D(fake) 0.493 | 10.9s
+Training complete | D loss 0.6880 | G loss 0.7121 | D(real) 0.509 | D(fake) 0.493
+
+EVALUATE D_generator_steps_2
+D_generator_steps_2: Frechet=17.029 | agreement=0.942 | confidence=0.939 | classes=10/10 | pairwise=20.73
+Wrote /home/link/coding/deep/assignment-3-GAN/outputs/evaluation/D_generator_steps_2/metrics.json
+
+======================================================================
+TRAIN E_epochs_100
+======================================================================
+Training on cuda | architecture mlp | G parameters 1,489,936 | D parameters 1,460,225
+Epoch 001/100 | D loss 0.6548 | G loss 0.8460 | D(real) 0.582 | D(fake) 0.445 | 10.4s
+Epoch 002/100 | D loss 0.6248 | G loss 0.9986 | D(real) 0.584 | D(fake) 0.396 | 10.3s
+Epoch 003/100 | D loss 0.5997 | G loss 1.0769 | D(real) 0.600 | D(fake) 0.373 | 10.2s
+Epoch 004/100 | D loss 0.5895 | G loss 1.0810 | D(real) 0.607 | D(fake) 0.370 | 10.3s
+Epoch 005/100 | D loss 0.5999 | G loss 1.0271 | D(real) 0.599 | D(fake) 0.386 | 10.3s
+Epoch 006/100 | D loss 0.6063 | G loss 1.0027 | D(real) 0.591 | D(fake) 0.394 | 10.4s
+Epoch 007/100 | D loss 0.6160 | G loss 0.9726 | D(real) 0.585 | D(fake) 0.404 | 10.0s
+Epoch 008/100 | D loss 0.6216 | G loss 0.9516 | D(real) 0.580 | D(fake) 0.410 | 10.1s
+Epoch 009/100 | D loss 0.6273 | G loss 0.9396 | D(real) 0.575 | D(fake) 0.414 | 10.1s
+Epoch 010/100 | D loss 0.6316 | G loss 0.9298 | D(real) 0.570 | D(fake) 0.418 | 10.0s
+Epoch 011/100 | D loss 0.6332 | G loss 0.9250 | D(real) 0.568 | D(fake) 0.420 | 10.2s
+Epoch 012/100 | D loss 0.6374 | G loss 0.9075 | D(real) 0.564 | D(fake) 0.425 | 10.3s
+Epoch 013/100 | D loss 0.6399 | G loss 0.9029 | D(real) 0.563 | D(fake) 0.427 | 9.9s
+Epoch 014/100 | D loss 0.6417 | G loss 0.8929 | D(real) 0.562 | D(fake) 0.430 | 10.2s
+Epoch 015/100 | D loss 0.6454 | G loss 0.8799 | D(real) 0.558 | D(fake) 0.434 | 10.1s
+Epoch 016/100 | D loss 0.6479 | G loss 0.8733 | D(real) 0.555 | D(fake) 0.436 | 10.2s
+Epoch 017/100 | D loss 0.6484 | G loss 0.8724 | D(real) 0.556 | D(fake) 0.437 | 10.1s
+Epoch 018/100 | D loss 0.6507 | G loss 0.8631 | D(real) 0.553 | D(fake) 0.439 | 10.3s
+Epoch 019/100 | D loss 0.6515 | G loss 0.8615 | D(real) 0.552 | D(fake) 0.440 | 10.1s
+Epoch 020/100 | D loss 0.6497 | G loss 0.8684 | D(real) 0.552 | D(fake) 0.438 | 10.2s
+Epoch 021/100 | D loss 0.6514 | G loss 0.8606 | D(real) 0.552 | D(fake) 0.441 | 10.1s
+Epoch 022/100 | D loss 0.6516 | G loss 0.8585 | D(real) 0.551 | D(fake) 0.441 | 10.0s
+Epoch 023/100 | D loss 0.6533 | G loss 0.8528 | D(real) 0.550 | D(fake) 0.443 | 10.1s
+Epoch 024/100 | D loss 0.6532 | G loss 0.8528 | D(real) 0.549 | D(fake) 0.443 | 9.8s
+Epoch 025/100 | D loss 0.6549 | G loss 0.8496 | D(real) 0.549 | D(fake) 0.444 | 10.0s
+Epoch 026/100 | D loss 0.6548 | G loss 0.8462 | D(real) 0.548 | D(fake) 0.445 | 10.0s
+Epoch 027/100 | D loss 0.6557 | G loss 0.8434 | D(real) 0.547 | D(fake) 0.447 | 10.0s
+Epoch 028/100 | D loss 0.6581 | G loss 0.8329 | D(real) 0.546 | D(fake) 0.450 | 9.8s
+Epoch 029/100 | D loss 0.6573 | G loss 0.8394 | D(real) 0.546 | D(fake) 0.448 | 9.9s
+Epoch 030/100 | D loss 0.6566 | G loss 0.8375 | D(real) 0.547 | D(fake) 0.449 | 10.4s
+Epoch 031/100 | D loss 0.6582 | G loss 0.8336 | D(real) 0.544 | D(fake) 0.450 | 10.1s
+Epoch 032/100 | D loss 0.6593 | G loss 0.8333 | D(real) 0.544 | D(fake) 0.450 | 10.0s
+Epoch 033/100 | D loss 0.6588 | G loss 0.8296 | D(real) 0.544 | D(fake) 0.452 | 10.0s
+Epoch 034/100 | D loss 0.6585 | G loss 0.8297 | D(real) 0.545 | D(fake) 0.452 | 10.2s
+Epoch 035/100 | D loss 0.6594 | G loss 0.8311 | D(real) 0.543 | D(fake) 0.451 | 9.9s
+Epoch 036/100 | D loss 0.6590 | G loss 0.8305 | D(real) 0.544 | D(fake) 0.451 | 10.0s
+Epoch 037/100 | D loss 0.6599 | G loss 0.8272 | D(real) 0.543 | D(fake) 0.452 | 10.0s
+Epoch 038/100 | D loss 0.6600 | G loss 0.8245 | D(real) 0.542 | D(fake) 0.454 | 9.8s
+Epoch 039/100 | D loss 0.6603 | G loss 0.8252 | D(real) 0.542 | D(fake) 0.453 | 10.0s
+Epoch 040/100 | D loss 0.6624 | G loss 0.8192 | D(real) 0.542 | D(fake) 0.455 | 9.9s
+Epoch 041/100 | D loss 0.6617 | G loss 0.8183 | D(real) 0.541 | D(fake) 0.456 | 9.9s
+Epoch 042/100 | D loss 0.6621 | G loss 0.8208 | D(real) 0.540 | D(fake) 0.455 | 10.5s
+Epoch 043/100 | D loss 0.6613 | G loss 0.8213 | D(real) 0.541 | D(fake) 0.455 | 10.0s
+Epoch 044/100 | D loss 0.6607 | G loss 0.8216 | D(real) 0.542 | D(fake) 0.455 | 10.1s
+Epoch 045/100 | D loss 0.6612 | G loss 0.8195 | D(real) 0.542 | D(fake) 0.456 | 10.1s
+Epoch 046/100 | D loss 0.6605 | G loss 0.8221 | D(real) 0.542 | D(fake) 0.454 | 10.1s
+Epoch 047/100 | D loss 0.6612 | G loss 0.8224 | D(real) 0.541 | D(fake) 0.454 | 10.0s
+Epoch 048/100 | D loss 0.6616 | G loss 0.8188 | D(real) 0.541 | D(fake) 0.456 | 10.0s
+Epoch 049/100 | D loss 0.6625 | G loss 0.8173 | D(real) 0.541 | D(fake) 0.456 | 9.9s
+Epoch 050/100 | D loss 0.6623 | G loss 0.8182 | D(real) 0.541 | D(fake) 0.456 | 10.1s
+Epoch 051/100 | D loss 0.6621 | G loss 0.8167 | D(real) 0.540 | D(fake) 0.457 | 10.0s
+Epoch 052/100 | D loss 0.6616 | G loss 0.8188 | D(real) 0.542 | D(fake) 0.456 | 10.0s
+Epoch 053/100 | D loss 0.6620 | G loss 0.8168 | D(real) 0.541 | D(fake) 0.457 | 10.1s
+Epoch 054/100 | D loss 0.6622 | G loss 0.8174 | D(real) 0.540 | D(fake) 0.456 | 9.7s
+Epoch 055/100 | D loss 0.6624 | G loss 0.8175 | D(real) 0.540 | D(fake) 0.456 | 9.8s
+Epoch 056/100 | D loss 0.6622 | G loss 0.8156 | D(real) 0.540 | D(fake) 0.457 | 9.9s
+Epoch 057/100 | D loss 0.6632 | G loss 0.8115 | D(real) 0.539 | D(fake) 0.458 | 9.8s
+Epoch 058/100 | D loss 0.6639 | G loss 0.8076 | D(real) 0.538 | D(fake) 0.459 | 9.8s
+Epoch 059/100 | D loss 0.6635 | G loss 0.8104 | D(real) 0.539 | D(fake) 0.459 | 10.3s
+Epoch 060/100 | D loss 0.6631 | G loss 0.8102 | D(real) 0.539 | D(fake) 0.459 | 9.9s
+Epoch 061/100 | D loss 0.6635 | G loss 0.8107 | D(real) 0.540 | D(fake) 0.459 | 9.8s
+Epoch 062/100 | D loss 0.6627 | G loss 0.8112 | D(real) 0.540 | D(fake) 0.459 | 9.8s
+Epoch 063/100 | D loss 0.6626 | G loss 0.8128 | D(real) 0.540 | D(fake) 0.458 | 10.0s
+Epoch 064/100 | D loss 0.6632 | G loss 0.8111 | D(real) 0.539 | D(fake) 0.459 | 10.1s
+Epoch 065/100 | D loss 0.6635 | G loss 0.8100 | D(real) 0.539 | D(fake) 0.459 | 9.9s
+Epoch 066/100 | D loss 0.6626 | G loss 0.8110 | D(real) 0.539 | D(fake) 0.459 | 9.8s
+Epoch 067/100 | D loss 0.6631 | G loss 0.8134 | D(real) 0.538 | D(fake) 0.458 | 9.8s
+Epoch 068/100 | D loss 0.6631 | G loss 0.8136 | D(real) 0.539 | D(fake) 0.458 | 9.8s
+Epoch 069/100 | D loss 0.6628 | G loss 0.8121 | D(real) 0.539 | D(fake) 0.458 | 9.7s
+Epoch 070/100 | D loss 0.6622 | G loss 0.8115 | D(real) 0.540 | D(fake) 0.459 | 9.7s
+Epoch 071/100 | D loss 0.6627 | G loss 0.8108 | D(real) 0.539 | D(fake) 0.459 | 9.9s
+Epoch 072/100 | D loss 0.6629 | G loss 0.8118 | D(real) 0.539 | D(fake) 0.458 | 8.8s
+Epoch 073/100 | D loss 0.6634 | G loss 0.8129 | D(real) 0.538 | D(fake) 0.458 | 8.6s
+Epoch 074/100 | D loss 0.6631 | G loss 0.8098 | D(real) 0.539 | D(fake) 0.459 | 8.4s
+Epoch 075/100 | D loss 0.6631 | G loss 0.8100 | D(real) 0.538 | D(fake) 0.459 | 8.6s
+Epoch 076/100 | D loss 0.6626 | G loss 0.8109 | D(real) 0.539 | D(fake) 0.459 | 8.5s
+Epoch 077/100 | D loss 0.6627 | G loss 0.8127 | D(real) 0.538 | D(fake) 0.458 | 8.3s
+Epoch 078/100 | D loss 0.6625 | G loss 0.8112 | D(real) 0.539 | D(fake) 0.459 | 8.4s
+Epoch 079/100 | D loss 0.6608 | G loss 0.8133 | D(real) 0.540 | D(fake) 0.458 | 8.7s
+Epoch 080/100 | D loss 0.6623 | G loss 0.8100 | D(real) 0.539 | D(fake) 0.459 | 8.5s
+Epoch 081/100 | D loss 0.6624 | G loss 0.8145 | D(real) 0.539 | D(fake) 0.458 | 8.6s
+Epoch 082/100 | D loss 0.6618 | G loss 0.8139 | D(real) 0.540 | D(fake) 0.458 | 8.5s
+Epoch 083/100 | D loss 0.6631 | G loss 0.8104 | D(real) 0.539 | D(fake) 0.459 | 8.5s
+Epoch 084/100 | D loss 0.6627 | G loss 0.8092 | D(real) 0.539 | D(fake) 0.459 | 8.4s
+Epoch 085/100 | D loss 0.6622 | G loss 0.8141 | D(real) 0.538 | D(fake) 0.458 | 8.4s
+Epoch 086/100 | D loss 0.6632 | G loss 0.8112 | D(real) 0.538 | D(fake) 0.459 | 8.5s
+Epoch 087/100 | D loss 0.6632 | G loss 0.8095 | D(real) 0.538 | D(fake) 0.459 | 8.4s
+Epoch 088/100 | D loss 0.6626 | G loss 0.8098 | D(real) 0.539 | D(fake) 0.459 | 8.6s
+Epoch 089/100 | D loss 0.6631 | G loss 0.8089 | D(real) 0.539 | D(fake) 0.460 | 8.5s
+Epoch 090/100 | D loss 0.6616 | G loss 0.8109 | D(real) 0.539 | D(fake) 0.459 | 8.4s
+Epoch 091/100 | D loss 0.6628 | G loss 0.8077 | D(real) 0.539 | D(fake) 0.460 | 8.5s
+Epoch 092/100 | D loss 0.6618 | G loss 0.8147 | D(real) 0.539 | D(fake) 0.458 | 8.5s
+Epoch 093/100 | D loss 0.6626 | G loss 0.8104 | D(real) 0.539 | D(fake) 0.459 | 8.6s
+Epoch 094/100 | D loss 0.6619 | G loss 0.8083 | D(real) 0.540 | D(fake) 0.460 | 8.5s
+Epoch 095/100 | D loss 0.6615 | G loss 0.8135 | D(real) 0.540 | D(fake) 0.459 | 8.3s
+Epoch 096/100 | D loss 0.6607 | G loss 0.8132 | D(real) 0.541 | D(fake) 0.458 | 8.5s
+Epoch 097/100 | D loss 0.6624 | G loss 0.8092 | D(real) 0.539 | D(fake) 0.460 | 8.4s
+Epoch 098/100 | D loss 0.6618 | G loss 0.8086 | D(real) 0.540 | D(fake) 0.460 | 8.5s
+Epoch 099/100 | D loss 0.6627 | G loss 0.8097 | D(real) 0.539 | D(fake) 0.460 | 8.5s
+Epoch 100/100 | D loss 0.6620 | G loss 0.8090 | D(real) 0.540 | D(fake) 0.460 | 8.5s
+Training complete | D loss 0.6620 | G loss 0.8090 | D(real) 0.540 | D(fake) 0.460
+
+EVALUATE E_epochs_100
+E_epochs_100: Frechet=8.519 | agreement=0.947 | confidence=0.950 | classes=10/10 | pairwise=20.41
+Wrote /home/link/coding/deep/assignment-3-GAN/outputs/evaluation/E_epochs_100/metrics.json
+
+======================================================================
+TRAIN F_dropout_0.1
+======================================================================
+Training on cuda | architecture mlp | G parameters 1,489,936 | D parameters 1,460,225
+Epoch 001/050 | D loss 0.6551 | G loss 0.8443 | D(real) 0.585 | D(fake) 0.445 | 8.2s
+Epoch 002/050 | D loss 0.6226 | G loss 1.0048 | D(real) 0.587 | D(fake) 0.393 | 8.1s
+Epoch 003/050 | D loss 0.5909 | G loss 1.1400 | D(real) 0.608 | D(fake) 0.359 | 8.2s
+Epoch 004/050 | D loss 0.5755 | G loss 1.1880 | D(real) 0.621 | D(fake) 0.349 | 8.1s
+Epoch 005/050 | D loss 0.5944 | G loss 1.0724 | D(real) 0.603 | D(fake) 0.379 | 8.1s
+Epoch 006/050 | D loss 0.5949 | G loss 1.0785 | D(real) 0.605 | D(fake) 0.378 | 8.2s
+Epoch 007/050 | D loss 0.5945 | G loss 1.0831 | D(real) 0.605 | D(fake) 0.377 | 8.2s
+Epoch 008/050 | D loss 0.5944 | G loss 1.0854 | D(real) 0.607 | D(fake) 0.377 | 8.0s
+Epoch 009/050 | D loss 0.5929 | G loss 1.0885 | D(real) 0.611 | D(fake) 0.376 | 8.0s
+Epoch 010/050 | D loss 0.5948 | G loss 1.0853 | D(real) 0.610 | D(fake) 0.377 | 8.1s
+Epoch 011/050 | D loss 0.5978 | G loss 1.0739 | D(real) 0.607 | D(fake) 0.380 | 8.3s
+Epoch 012/050 | D loss 0.6008 | G loss 1.0664 | D(real) 0.605 | D(fake) 0.383 | 8.2s
+Epoch 013/050 | D loss 0.6036 | G loss 1.0505 | D(real) 0.603 | D(fake) 0.387 | 8.4s
+Epoch 014/050 | D loss 0.6021 | G loss 1.0585 | D(real) 0.605 | D(fake) 0.385 | 8.1s
+Epoch 015/050 | D loss 0.6035 | G loss 1.0572 | D(real) 0.604 | D(fake) 0.385 | 8.1s
+Epoch 016/050 | D loss 0.6043 | G loss 1.0515 | D(real) 0.603 | D(fake) 0.387 | 8.1s
+Epoch 017/050 | D loss 0.6068 | G loss 1.0460 | D(real) 0.602 | D(fake) 0.388 | 8.0s
+Epoch 018/050 | D loss 0.6060 | G loss 1.0485 | D(real) 0.602 | D(fake) 0.388 | 8.1s
+Epoch 019/050 | D loss 0.6085 | G loss 1.0404 | D(real) 0.601 | D(fake) 0.390 | 7.9s
+Epoch 020/050 | D loss 0.6102 | G loss 1.0296 | D(real) 0.600 | D(fake) 0.393 | 8.1s
+Epoch 021/050 | D loss 0.6102 | G loss 1.0313 | D(real) 0.599 | D(fake) 0.393 | 8.0s
+Epoch 022/050 | D loss 0.6102 | G loss 1.0296 | D(real) 0.598 | D(fake) 0.392 | 8.1s
+Epoch 023/050 | D loss 0.6091 | G loss 1.0374 | D(real) 0.601 | D(fake) 0.391 | 8.0s
+Epoch 024/050 | D loss 0.6088 | G loss 1.0380 | D(real) 0.601 | D(fake) 0.391 | 8.1s
+Epoch 025/050 | D loss 0.6104 | G loss 1.0293 | D(real) 0.599 | D(fake) 0.393 | 8.1s
+Epoch 026/050 | D loss 0.6097 | G loss 1.0308 | D(real) 0.601 | D(fake) 0.392 | 8.1s
+Epoch 027/050 | D loss 0.6096 | G loss 1.0345 | D(real) 0.600 | D(fake) 0.391 | 8.2s
+Epoch 028/050 | D loss 0.6111 | G loss 1.0266 | D(real) 0.598 | D(fake) 0.394 | 8.2s
+Epoch 029/050 | D loss 0.6086 | G loss 1.0315 | D(real) 0.600 | D(fake) 0.393 | 8.1s
+Epoch 030/050 | D loss 0.6094 | G loss 1.0306 | D(real) 0.601 | D(fake) 0.393 | 8.0s
+Epoch 031/050 | D loss 0.6096 | G loss 1.0331 | D(real) 0.599 | D(fake) 0.392 | 8.2s
+Epoch 032/050 | D loss 0.6095 | G loss 1.0303 | D(real) 0.599 | D(fake) 0.393 | 8.0s
+Epoch 033/050 | D loss 0.6104 | G loss 1.0294 | D(real) 0.601 | D(fake) 0.394 | 8.0s
+Epoch 034/050 | D loss 0.6089 | G loss 1.0313 | D(real) 0.601 | D(fake) 0.392 | 8.0s
+Epoch 035/050 | D loss 0.6103 | G loss 1.0273 | D(real) 0.600 | D(fake) 0.394 | 8.0s
+Epoch 036/050 | D loss 0.6098 | G loss 1.0331 | D(real) 0.600 | D(fake) 0.393 | 8.1s
+Epoch 037/050 | D loss 0.6097 | G loss 1.0326 | D(real) 0.601 | D(fake) 0.393 | 8.1s
+Epoch 038/050 | D loss 0.6099 | G loss 1.0333 | D(real) 0.601 | D(fake) 0.392 | 8.2s
+Epoch 039/050 | D loss 0.6090 | G loss 1.0300 | D(real) 0.601 | D(fake) 0.393 | 8.1s
+Epoch 040/050 | D loss 0.6082 | G loss 1.0336 | D(real) 0.601 | D(fake) 0.393 | 8.0s
+Epoch 041/050 | D loss 0.6096 | G loss 1.0309 | D(real) 0.601 | D(fake) 0.393 | 8.0s
+Epoch 042/050 | D loss 0.6080 | G loss 1.0358 | D(real) 0.601 | D(fake) 0.392 | 8.0s
+Epoch 043/050 | D loss 0.6085 | G loss 1.0364 | D(real) 0.602 | D(fake) 0.392 | 8.3s
+Epoch 044/050 | D loss 0.6090 | G loss 1.0276 | D(real) 0.601 | D(fake) 0.394 | 8.1s
+Epoch 045/050 | D loss 0.6086 | G loss 1.0382 | D(real) 0.600 | D(fake) 0.391 | 8.0s
+Epoch 046/050 | D loss 0.6073 | G loss 1.0385 | D(real) 0.603 | D(fake) 0.391 | 8.1s
+Epoch 047/050 | D loss 0.6079 | G loss 1.0356 | D(real) 0.602 | D(fake) 0.392 | 8.0s
+Epoch 048/050 | D loss 0.6072 | G loss 1.0410 | D(real) 0.603 | D(fake) 0.391 | 8.2s
+Epoch 049/050 | D loss 0.6064 | G loss 1.0421 | D(real) 0.603 | D(fake) 0.391 | 7.9s
+Epoch 050/050 | D loss 0.6044 | G loss 1.0501 | D(real) 0.605 | D(fake) 0.389 | 8.2s
+Training complete | D loss 0.6044 | G loss 1.0501 | D(real) 0.605 | D(fake) 0.389
+
+EVALUATE F_dropout_0.1
+F_dropout_0.1: Frechet=8.660 | agreement=0.942 | confidence=0.942 | classes=10/10 | pairwise=19.97
+Wrote /home/link/coding/deep/assignment-3-GAN/outputs/evaluation/F_dropout_0.1/metrics.json
+
+======================================================================
+TRAIN G_latent_128
+======================================================================
+Training on cuda | architecture mlp | G parameters 1,497,104 | D parameters 1,460,225
+Epoch 001/050 | D loss 0.6458 | G loss 0.8941 | D(real) 0.592 | D(fake) 0.424 | 8.2s
+Epoch 002/050 | D loss 0.6121 | G loss 0.9741 | D(real) 0.595 | D(fake) 0.399 | 8.0s
+Epoch 003/050 | D loss 0.5937 | G loss 1.0255 | D(real) 0.608 | D(fake) 0.384 | 8.1s
+Epoch 004/050 | D loss 0.5844 | G loss 1.0603 | D(real) 0.611 | D(fake) 0.373 | 8.1s
+Epoch 005/050 | D loss 0.5987 | G loss 1.0123 | D(real) 0.599 | D(fake) 0.387 | 8.2s
+Epoch 006/050 | D loss 0.6097 | G loss 0.9836 | D(real) 0.588 | D(fake) 0.398 | 8.0s
+Epoch 007/050 | D loss 0.6171 | G loss 0.9608 | D(real) 0.583 | D(fake) 0.406 | 8.0s
+Epoch 008/050 | D loss 0.6214 | G loss 0.9478 | D(real) 0.579 | D(fake) 0.411 | 8.1s
+Epoch 009/050 | D loss 0.6224 | G loss 0.9515 | D(real) 0.576 | D(fake) 0.410 | 8.1s
+Epoch 010/050 | D loss 0.6274 | G loss 0.9362 | D(real) 0.573 | D(fake) 0.415 | 8.1s
+Epoch 011/050 | D loss 0.6334 | G loss 0.9204 | D(real) 0.569 | D(fake) 0.420 | 8.1s
+Epoch 012/050 | D loss 0.6385 | G loss 0.9022 | D(real) 0.565 | D(fake) 0.426 | 8.7s
+Epoch 013/050 | D loss 0.6400 | G loss 0.8969 | D(real) 0.563 | D(fake) 0.428 | 8.5s
+Epoch 014/050 | D loss 0.6408 | G loss 0.8936 | D(real) 0.561 | D(fake) 0.430 | 8.3s
+Epoch 015/050 | D loss 0.6430 | G loss 0.8849 | D(real) 0.560 | D(fake) 0.432 | 8.1s
+Epoch 016/050 | D loss 0.6458 | G loss 0.8770 | D(real) 0.558 | D(fake) 0.435 | 8.0s
+Epoch 017/050 | D loss 0.6466 | G loss 0.8732 | D(real) 0.557 | D(fake) 0.436 | 7.9s
+Epoch 018/050 | D loss 0.6457 | G loss 0.8811 | D(real) 0.557 | D(fake) 0.433 | 8.1s
+Epoch 019/050 | D loss 0.6474 | G loss 0.8702 | D(real) 0.556 | D(fake) 0.437 | 8.0s
+Epoch 020/050 | D loss 0.6487 | G loss 0.8715 | D(real) 0.555 | D(fake) 0.437 | 8.0s
+Epoch 021/050 | D loss 0.6503 | G loss 0.8671 | D(real) 0.554 | D(fake) 0.438 | 7.9s
+Epoch 022/050 | D loss 0.6504 | G loss 0.8611 | D(real) 0.554 | D(fake) 0.441 | 8.1s
+Epoch 023/050 | D loss 0.6507 | G loss 0.8607 | D(real) 0.553 | D(fake) 0.441 | 7.9s
+Epoch 024/050 | D loss 0.6521 | G loss 0.8573 | D(real) 0.552 | D(fake) 0.442 | 7.9s
+Epoch 025/050 | D loss 0.6511 | G loss 0.8604 | D(real) 0.552 | D(fake) 0.441 | 7.9s
+Epoch 026/050 | D loss 0.6524 | G loss 0.8553 | D(real) 0.551 | D(fake) 0.443 | 7.9s
+Epoch 027/050 | D loss 0.6530 | G loss 0.8545 | D(real) 0.551 | D(fake) 0.443 | 7.9s
+Epoch 028/050 | D loss 0.6538 | G loss 0.8513 | D(real) 0.552 | D(fake) 0.444 | 8.2s
+Epoch 029/050 | D loss 0.6543 | G loss 0.8467 | D(real) 0.549 | D(fake) 0.445 | 8.0s
+Epoch 030/050 | D loss 0.6547 | G loss 0.8530 | D(real) 0.549 | D(fake) 0.443 | 8.0s
+Epoch 031/050 | D loss 0.6545 | G loss 0.8460 | D(real) 0.549 | D(fake) 0.446 | 7.9s
+Epoch 032/050 | D loss 0.6543 | G loss 0.8462 | D(real) 0.549 | D(fake) 0.446 | 7.8s
+Epoch 033/050 | D loss 0.6548 | G loss 0.8444 | D(real) 0.550 | D(fake) 0.447 | 7.9s
+Epoch 034/050 | D loss 0.6560 | G loss 0.8394 | D(real) 0.548 | D(fake) 0.448 | 8.0s
+Epoch 035/050 | D loss 0.6570 | G loss 0.8373 | D(real) 0.547 | D(fake) 0.449 | 8.0s
+Epoch 036/050 | D loss 0.6576 | G loss 0.8338 | D(real) 0.548 | D(fake) 0.450 | 8.0s
+Epoch 037/050 | D loss 0.6561 | G loss 0.8390 | D(real) 0.548 | D(fake) 0.449 | 8.0s
+Epoch 038/050 | D loss 0.6567 | G loss 0.8364 | D(real) 0.546 | D(fake) 0.450 | 7.8s
+Epoch 039/050 | D loss 0.6569 | G loss 0.8374 | D(real) 0.547 | D(fake) 0.449 | 7.9s
+Epoch 040/050 | D loss 0.6560 | G loss 0.8388 | D(real) 0.547 | D(fake) 0.449 | 8.0s
+Epoch 041/050 | D loss 0.6572 | G loss 0.8359 | D(real) 0.546 | D(fake) 0.450 | 7.9s
+Epoch 042/050 | D loss 0.6572 | G loss 0.8344 | D(real) 0.546 | D(fake) 0.451 | 7.9s
+Epoch 043/050 | D loss 0.6580 | G loss 0.8337 | D(real) 0.546 | D(fake) 0.450 | 7.9s
+Epoch 044/050 | D loss 0.6581 | G loss 0.8297 | D(real) 0.545 | D(fake) 0.452 | 8.0s
+Epoch 045/050 | D loss 0.6579 | G loss 0.8296 | D(real) 0.545 | D(fake) 0.452 | 7.8s
+Epoch 046/050 | D loss 0.6572 | G loss 0.8323 | D(real) 0.545 | D(fake) 0.451 | 8.0s
+Epoch 047/050 | D loss 0.6578 | G loss 0.8336 | D(real) 0.545 | D(fake) 0.451 | 7.9s
+Epoch 048/050 | D loss 0.6575 | G loss 0.8330 | D(real) 0.546 | D(fake) 0.451 | 7.9s
+Epoch 049/050 | D loss 0.6587 | G loss 0.8275 | D(real) 0.545 | D(fake) 0.453 | 7.8s
+Epoch 050/050 | D loss 0.6600 | G loss 0.8258 | D(real) 0.543 | D(fake) 0.453 | 8.2s
+Training complete | D loss 0.6600 | G loss 0.8258 | D(real) 0.543 | D(fake) 0.453
+
+EVALUATE G_latent_128
+G_latent_128: Frechet=11.102 | agreement=0.928 | confidence=0.932 | classes=10/10 | pairwise=20.08
+Wrote /home/link/coding/deep/assignment-3-GAN/outputs/evaluation/G_latent_128/metrics.json
+
+======================================================================
+TRAIN H_freeze_bn_d_step
+======================================================================
+Training on cuda | architecture mlp | G parameters 1,489,936 | D parameters 1,460,225
+Epoch 001/050 | D loss 0.6548 | G loss 0.8460 | D(real) 0.582 | D(fake) 0.445 | 8.1s
+Epoch 002/050 | D loss 0.6248 | G loss 0.9986 | D(real) 0.584 | D(fake) 0.396 | 8.0s
+Epoch 003/050 | D loss 0.5997 | G loss 1.0769 | D(real) 0.600 | D(fake) 0.373 | 8.0s
+Epoch 004/050 | D loss 0.5895 | G loss 1.0810 | D(real) 0.607 | D(fake) 0.370 | 8.0s
+Epoch 005/050 | D loss 0.5999 | G loss 1.0271 | D(real) 0.599 | D(fake) 0.386 | 8.2s
+Epoch 006/050 | D loss 0.6063 | G loss 1.0027 | D(real) 0.591 | D(fake) 0.394 | 8.1s
+Epoch 007/050 | D loss 0.6160 | G loss 0.9726 | D(real) 0.585 | D(fake) 0.404 | 8.1s
+Epoch 008/050 | D loss 0.6216 | G loss 0.9516 | D(real) 0.580 | D(fake) 0.410 | 8.0s
+Epoch 009/050 | D loss 0.6273 | G loss 0.9396 | D(real) 0.575 | D(fake) 0.414 | 8.1s
+Epoch 010/050 | D loss 0.6316 | G loss 0.9298 | D(real) 0.570 | D(fake) 0.418 | 8.0s
+Epoch 011/050 | D loss 0.6332 | G loss 0.9250 | D(real) 0.568 | D(fake) 0.420 | 8.1s
+Epoch 012/050 | D loss 0.6374 | G loss 0.9075 | D(real) 0.564 | D(fake) 0.425 | 8.2s
+Epoch 013/050 | D loss 0.6399 | G loss 0.9029 | D(real) 0.563 | D(fake) 0.427 | 8.0s
+Epoch 014/050 | D loss 0.6417 | G loss 0.8929 | D(real) 0.562 | D(fake) 0.430 | 8.0s
+Epoch 015/050 | D loss 0.6454 | G loss 0.8799 | D(real) 0.558 | D(fake) 0.434 | 8.0s
+Epoch 016/050 | D loss 0.6479 | G loss 0.8733 | D(real) 0.555 | D(fake) 0.436 | 8.0s
+Epoch 017/050 | D loss 0.6484 | G loss 0.8724 | D(real) 0.556 | D(fake) 0.437 | 8.0s
+Epoch 018/050 | D loss 0.6507 | G loss 0.8631 | D(real) 0.553 | D(fake) 0.439 | 7.9s
+Epoch 019/050 | D loss 0.6515 | G loss 0.8615 | D(real) 0.552 | D(fake) 0.440 | 8.3s
+Epoch 020/050 | D loss 0.6497 | G loss 0.8684 | D(real) 0.552 | D(fake) 0.438 | 8.0s
+Epoch 021/050 | D loss 0.6514 | G loss 0.8606 | D(real) 0.552 | D(fake) 0.441 | 7.9s
+Epoch 022/050 | D loss 0.6516 | G loss 0.8585 | D(real) 0.551 | D(fake) 0.441 | 8.1s
+Epoch 023/050 | D loss 0.6533 | G loss 0.8528 | D(real) 0.550 | D(fake) 0.443 | 8.2s
+Epoch 024/050 | D loss 0.6532 | G loss 0.8528 | D(real) 0.549 | D(fake) 0.443 | 8.1s
+Epoch 025/050 | D loss 0.6549 | G loss 0.8496 | D(real) 0.549 | D(fake) 0.444 | 8.2s
+Epoch 026/050 | D loss 0.6548 | G loss 0.8462 | D(real) 0.548 | D(fake) 0.445 | 8.2s
+Epoch 027/050 | D loss 0.6557 | G loss 0.8434 | D(real) 0.547 | D(fake) 0.447 | 8.1s
+Epoch 028/050 | D loss 0.6581 | G loss 0.8329 | D(real) 0.546 | D(fake) 0.450 | 7.9s
+Epoch 029/050 | D loss 0.6573 | G loss 0.8394 | D(real) 0.546 | D(fake) 0.448 | 8.0s
+Epoch 030/050 | D loss 0.6566 | G loss 0.8375 | D(real) 0.547 | D(fake) 0.449 | 7.9s
+Epoch 031/050 | D loss 0.6582 | G loss 0.8336 | D(real) 0.544 | D(fake) 0.450 | 7.6s
+Epoch 032/050 | D loss 0.6593 | G loss 0.8333 | D(real) 0.544 | D(fake) 0.450 | 7.1s

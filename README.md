@@ -287,6 +287,13 @@ the Fréchet and visual metrics, not loss balance, are the selection criterion.
 
 Summary of the main measured runs (10,000 samples, corrected metrics):
 
+> **Where the baseline numbers come from:** the `10.435` quoted above and in
+> this table is the 50-epoch `baseline_batchnorm` reference run (seed 42).
+> The report's sweep tables additionally quote `10.384` for the same
+> configuration measured on the 5,000-sample sweep protocol, and an early
+> exploratory run recorded `12.052` (superseded). Different sample counts
+> and runs, not a data error.
+
 | Run | Architecture | Fréchet ↓ | Agreement | Notes |
 |---|---|---:|---:|---|
 | `baseline_batchnorm` | MLP | 10.435 | 0.937 | original reference |
